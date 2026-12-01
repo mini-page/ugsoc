@@ -33,6 +33,7 @@ const commands = [
     // Settings & Theme
     { icon: '<i class="fa-solid fa-circle-half-stroke" style="color:#94A3B8;"></i>', title: 'Toggle Theme', subtitle: 'Settings', type: 'action', action: 'toggleTheme', toggle: true },
     { icon: '<i class="fa-solid fa-water" style="color:#38BDF8;"></i>', title: 'Toggle Matrix Rain', subtitle: 'Effects', type: 'action', action: 'toggleMatrix', toggle: true },
+    { icon: '<i class="fa-solid fa-volume-high" style="color:#10B981;"></i>', title: 'Toggle Sound FX', subtitle: 'Audio Feedback', type: 'action', action: 'toggleSound', toggle: true },
     { icon: '<i class="fa-solid fa-rotate-right" style="color:#38BDF8;"></i>', title: 'Reload Page', subtitle: 'Settings', type: 'action', action: 'reload' },
 
     // Social & Resources
@@ -145,6 +146,7 @@ const secrets = [
 function toggleCommandPalette() {
     const overlay = document.getElementById('commandPaletteOverlay');
     const search = document.getElementById('commandSearch');
+    if (!overlay || !search) return;
 
     if (overlay.classList.contains('active')) {
         overlay.classList.remove('active');
@@ -154,12 +156,14 @@ function toggleCommandPalette() {
         selectedIndex = 0;
         renderCommands();
         setTimeout(() => search.focus(), 100);
+        window.ugSocSound?.play('click');
     }
 }
 
 // Render Commands
 function renderCommands() {
     const list = document.getElementById('commandList');
+    if (!list) return;
     list.innerHTML = '';
 
     filteredCommands.forEach((cmd, index) => {
@@ -257,6 +261,12 @@ function getToggleState(action) {
             return window.matrixRain.isRunning;
         }
         return localStorage.getItem('matrixRain') !== 'off';
+    }
+    if (action === 'toggleSound') {
+        if (window.ugSocSound) {
+            return window.ugSocSound.isEnabled();
+        }
+        return localStorage.getItem('soundFx') === 'on';
     }
     return false;
 }
@@ -414,6 +424,11 @@ function executeCommand(cmd) {
                     window.toggleMatrixRain();
                 }
                 break;
+            case 'toggleSound':
+                if (window.ugSocSound) {
+                    window.ugSocSound.toggle();
+                }
+                break;
             case 'setLightTheme':
                 setTheme('light');
                 break;
@@ -441,6 +456,7 @@ function toggleTheme() {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
+    window.ugSocSound?.play('toggle');
 }
 
 function setTheme(theme) {
@@ -451,10 +467,12 @@ function setTheme(theme) {
 }
 
 function updateThemeIcon(theme) {
-    const icon = document.getElementById('themeIcon');
-    if (icon) {
-        icon.className = theme === 'dark' ? 'fa-solid fa-circle' : 'fa-solid fa-moon';
-    }
+    ['themeIcon', 'subpageThemeIcon'].forEach((id) => {
+        const icon = document.getElementById(id);
+        if (icon) {
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+    });
 }
 
 // Load saved theme on page load
@@ -469,12 +487,13 @@ document.addEventListener('keydown', (e) => {
 
     // Ctrl+K or Cmd+K to toggle
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        if (!overlay) return;
         e.preventDefault();
         toggleCommandPalette();
         return;
     }
 
-    if (!overlay.classList.contains('active')) return;
+    if (!overlay || !overlay.classList.contains('active')) return;
 
     // Escape to close
     if (e.key === 'Escape') {
@@ -506,16 +525,18 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Search Input
-document.getElementById('commandSearch').addEventListener('input', (e) => {
+document.getElementById('commandSearch')?.addEventListener('input', (e) => {
     searchCommands(e.target.value);
 });
 
 // Close on overlay click
-document.getElementById('commandPaletteOverlay').addEventListener('click', (e) => {
+document.getElementById('commandPaletteOverlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'commandPaletteOverlay') {
         toggleCommandPalette();
     }
 });
+
+window.addEventListener('soundchange', () => renderCommands());
 
 // Footer hint for quick actions
 const paletteFooter = document.querySelector('.command-footer');

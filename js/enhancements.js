@@ -623,6 +623,7 @@ function initTerminal() {
     const statusEl = document.getElementById('terminalStatus');
     const themeChip = statusEl?.querySelector('[data-terminal-theme]');
     const matrixChip = statusEl?.querySelector('[data-terminal-matrix]');
+    const soundChip = statusEl?.querySelector('[data-terminal-sound]');
 
     const updateStatus = () => {
         if (themeChip) {
@@ -633,21 +634,26 @@ function initTerminal() {
             const on = window.matrixRain?.isRunning ?? (localStorage.getItem('matrixRain') !== 'off');
             matrixChip.textContent = `Matrix:${on ? 'on' : 'off'}`;
         }
+        if (soundChip && window.ugSocSound) {
+            soundChip.textContent = `Audio:${window.ugSocSound.isEnabled() ? 'on' : 'off'}`;
+        }
     };
 
     updateStatus();
     window.addEventListener('themechange', updateStatus);
+    window.addEventListener('soundchange', updateStatus);
 
     const commands = {
         help: () => {
             printLine('<span class="terminal-accent">Core</span> help, status, clear, history');
-            printLine('<span class="terminal-accent">Actions</span> theme [dark|light], matrix [on|off]');
+            printLine('<span class="terminal-accent">Actions</span> theme [dark|light], matrix [on|off], sound [on|off], palette');
             printLine('<span class="terminal-accent">Tools</span> calc &lt;expr&gt;, ping &lt;host&gt;, uptime, whoami, version');
         },
         status: () => {
             const theme = document.documentElement.getAttribute('data-theme') || 'light';
             const matrixOn = window.matrixRain?.isRunning ?? (localStorage.getItem('matrixRain') !== 'off');
-            printLine(`Theme: <span class="terminal-accent">${theme}</span> · Matrix: <span class="terminal-accent">${matrixOn ? 'on' : 'off'}</span>`);
+            const soundOn = window.ugSocSound?.isEnabled() ?? false;
+            printLine(`Theme: <span class="terminal-accent">${theme}</span> · Matrix: <span class="terminal-accent">${matrixOn ? 'on' : 'off'}</span> · Audio: <span class="terminal-accent">${soundOn ? 'on' : 'off'}</span>`);
         },
         clear: () => {
             output.innerHTML = '';
@@ -687,6 +693,24 @@ function initTerminal() {
             }
             updateStatus();
         },
+        sound: (arg) => {
+            if (!window.ugSocSound) return;
+            if (arg === 'on') window.ugSocSound.toggle(true);
+            else if (arg === 'off') window.ugSocSound.toggle(false);
+            else window.ugSocSound.toggle();
+            printLine(`Audio feedback: <span class="terminal-accent">${window.ugSocSound.isEnabled() ? 'on' : 'off'}</span>`);
+            updateStatus();
+        },
+        palette: () => {
+            if (typeof toggleCommandPalette === 'function') {
+                toggleCommandPalette();
+            }
+        },
+        search: () => {
+            if (typeof toggleCommandPalette === 'function') {
+                toggleCommandPalette();
+            }
+        },
         calc: (arg) => {
             if (!arg) {
                 printLine('Usage: <span class="terminal-accent">calc 12*8+3</span>');
@@ -712,10 +736,10 @@ function initTerminal() {
             printLine(`Uptime: <span class="terminal-accent">${hrs}h ${mins % 60}m ${secs % 60}s</span>`);
         },
         whoami: () => {
-            printLine('umang-gupta@ug-soc');
+            printLine('umang-gupta@ug-soc · Security Automation Engineer');
         },
         version: () => {
-            printLine('UG-SOC terminal v3.8');
+            printLine('UG-SOC terminal v4.0');
         }
     };
 
@@ -724,13 +748,16 @@ function initTerminal() {
         h: 'help',
         t: 'theme',
         m: 'matrix',
+        s: 'sound',
+        k: 'palette',
         c: 'calc'
     };
 
     const commandList = Object.keys(commands);
     const subcommands = {
         theme: ['dark', 'light'],
-        matrix: ['on', 'off']
+        matrix: ['on', 'off'],
+        sound: ['on', 'off']
     };
     const history = [];
     let historyIndex = -1;
@@ -766,6 +793,7 @@ function initTerminal() {
 
     input.addEventListener('input', () => {
         updateGhost(input.value.trim().toLowerCase());
+        window.ugSocSound?.play('key');
     });
 
     input.addEventListener('keydown', (e) => {
@@ -832,6 +860,7 @@ function initTerminal() {
         const arg = parts[1];
         if (commands[cmd]) {
             commands[cmd](arg);
+            window.ugSocSound?.play('click');
         } else {
             printLine(`Unknown command. Type <span class="terminal-accent">help</span>.`);
         }
@@ -1380,6 +1409,10 @@ function toggleSkillMapPanel(forceOpen) {
     const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('open');
     panel.classList.toggle('open', shouldOpen);
     panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    document.querySelectorAll('[data-skillmap-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    });
+    window.ugSocSound?.play('click');
 }
 
 window.toggleSkillMapPanel = toggleSkillMapPanel;
@@ -1405,13 +1438,123 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// ========== 24. OPTIONAL WEB AUDIO SOUND FX (DEFAULT OFF) ==========
+const ugSocSound = (() => {
+    let ctx = null;
+    let enabled = false;
+    try {
+        enabled = localStorage.getItem('soundFx') === 'on';
+    } catch (e) {}
+
+    const ensureCtx = () => {
+        if (!enabled) return null;
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+        }
+        return ctx;
+    };
+
+    const tone = (freq, duration, type = 'sine', gainVal = 0.03) => {
+        if (prefersReducedMotion || !enabled) return;
+        const audio = ensureCtx();
+        if (!audio) return;
+        try {
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audio.currentTime);
+            gain.gain.setValueAtTime(gainVal, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audio.destination);
+            osc.start();
+            osc.stop(audio.currentTime + duration);
+        } catch (e) {}
+    };
+
+    const syncButtons = () => {
+        document.querySelectorAll('#soundFxToggle, [data-sound-toggle]').forEach((btn) => {
+            btn.classList.toggle('active', enabled);
+            btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = enabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            }
+            btn.title = enabled ? 'Sound FX: ON (Click to mute)' : 'Sound FX: OFF (Click to enable)';
+        });
+    };
+
+    return {
+        isEnabled: () => enabled,
+        play: (kind) => {
+            if (!enabled) return;
+            if (kind === 'key') tone(520, 0.025, 'triangle', 0.015);
+            else if (kind === 'success') {
+                tone(660, 0.06, 'sine', 0.028);
+                setTimeout(() => tone(880, 0.08, 'sine', 0.025), 55);
+            } else if (kind === 'toggle') tone(440, 0.05, 'sine', 0.025);
+            else tone(380, 0.035, 'sine', 0.022);
+        },
+        toggle: (force) => {
+            enabled = typeof force === 'boolean' ? force : !enabled;
+            try {
+                localStorage.setItem('soundFx', enabled ? 'on' : 'off');
+            } catch (e) {}
+            syncButtons();
+            if (enabled) tone(580, 0.07, 'sine', 0.03);
+            window.dispatchEvent(new CustomEvent('soundchange', { detail: { enabled } }));
+            return enabled;
+        },
+        sync: syncButtons
+    };
+})();
+
+window.ugSocSound = ugSocSound;
+
+// ========== 25. GLOBAL THEME FALLBACK & SUBPAGE SYNC ==========
+function syncAllThemeIcons(theme) {
+    ['themeIcon', 'subpageThemeIcon'].forEach((id) => {
+        const icon = document.getElementById(id);
+        if (icon) {
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+    });
+}
+
+if (typeof window.setTheme !== 'function') {
+    window.setTheme = function (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+        syncAllThemeIcons(theme);
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+    };
+}
+
+if (typeof window.toggleTheme !== 'function') {
+    window.toggleTheme = function () {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        window.setTheme(next);
+        window.ugSocSound?.play('toggle');
+    };
+}
+
+window.addEventListener('themechange', (e) => {
+    const theme = e.detail?.theme || document.documentElement.getAttribute('data-theme') || 'light';
+    syncAllThemeIcons(theme);
+});
+
 // ========== 16. KEYBOARD SHORTCUTS ==========
 document.addEventListener('keydown', (e) => {
     // Alt + T for theme toggle
     if (e.altKey && e.key === 't') {
         e.preventDefault();
-        if (typeof toggleTheme === 'function') {
-            toggleTheme();
+        if (typeof window.toggleTheme === 'function') {
+            window.toggleTheme();
         }
     }
     
@@ -1436,8 +1579,109 @@ if (prefersReducedMotion) {
     document.documentElement.style.scrollBehavior = 'auto';
 }
 
-// ========== 23. SUBPAGE UNIFIED INTERACTIONS ==========
+// ========== 26. CASE STUDY TERMINAL SIMULATIONS ==========
+function initCaseStudySimulations() {
+    document.querySelectorAll('.sim-terminal').forEach((widget) => {
+        const runBtn = widget.querySelector('[data-sim-run]');
+        const body = widget.querySelector('.sim-terminal-body');
+        const scriptEl = widget.querySelector('script[type="application/json"]');
+        if (!runBtn || !body || !scriptEl) return;
+
+        let lines = [];
+        try {
+            lines = JSON.parse(scriptEl.textContent || '[]');
+        } catch (e) {
+            return;
+        }
+
+        let timerIds = [];
+        const clearTimers = () => {
+            timerIds.forEach((id) => clearTimeout(id));
+            timerIds = [];
+        };
+
+        const runSimulation = () => {
+            clearTimers();
+            body.innerHTML = '';
+            runBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Replay';
+            window.ugSocSound?.play('click');
+
+            if (prefersReducedMotion) {
+                lines.forEach((item) => {
+                    const div = document.createElement('div');
+                    div.className = `sim-line ${item.cls || ''}`;
+                    div.textContent = item.text;
+                    body.appendChild(div);
+                });
+                return;
+            }
+
+            let delay = 40;
+            lines.forEach((item) => {
+                delay += item.delay || 260;
+                const id = setTimeout(() => {
+                    const div = document.createElement('div');
+                    div.className = `sim-line ${item.cls || ''}`;
+                    div.textContent = item.text;
+                    body.appendChild(div);
+                    body.scrollTop = body.scrollHeight;
+                    window.ugSocSound?.play('key');
+                }, delay);
+                timerIds.push(id);
+            });
+        };
+
+        runBtn.addEventListener('click', runSimulation);
+    });
+}
+
+// ========== 27. SUBPAGE & GLOBAL UNIFIED INTERACTIONS ==========
 function initSubpageInteractions() {
+    // Sync initial theme icons and sound toggle
+    const initialTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
+    if (!document.documentElement.getAttribute('data-theme')) {
+        document.documentElement.setAttribute('data-theme', initialTheme);
+    }
+    syncAllThemeIcons(initialTheme);
+    ugSocSound.sync();
+
+    document.querySelectorAll('#soundFxToggle, [data-sound-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => ugSocSound.toggle());
+    });
+
+    // Floating Terminal Dock Button
+    const terminalDockBtn = document.getElementById('terminalDockBtn');
+    if (terminalDockBtn) {
+        terminalDockBtn.addEventListener('click', () => {
+            const termSection = document.getElementById('terminal');
+            const termInput = document.getElementById('terminalInput');
+            const termShell = document.querySelector('.terminal-shell');
+            window.ugSocSound?.play('click');
+            if (termSection) {
+                termSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    termInput?.focus({ preventScroll: true });
+                    if (termShell) {
+                        termShell.classList.remove('dock-highlight');
+                        void termShell.offsetWidth;
+                        termShell.classList.add('dock-highlight');
+                    }
+                }, 420);
+            } else {
+                window.location.href = '../index.html#terminal';
+            }
+        });
+    }
+
+    // Sync aria-expanded on <details> dropdowns
+    document.querySelectorAll('details').forEach((detailsEl) => {
+        const summary = detailsEl.querySelector('summary');
+        if (!summary) return;
+        const sync = () => summary.setAttribute('aria-expanded', detailsEl.open ? 'true' : 'false');
+        sync();
+        detailsEl.addEventListener('toggle', sync);
+    });
+
     // 1. Highlight active subpage link
     const path = window.location.pathname.toLowerCase();
     document.querySelectorAll('.subpage-link').forEach(link => {
@@ -1448,27 +1692,28 @@ function initSubpageInteractions() {
         }
     });
 
-    // 2. Universal Code Block Copy Buttons
-    document.querySelectorAll('.code-copy-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const wrapper = btn.closest('.code-block-wrapper');
-            const codeEl = wrapper?.querySelector('code, pre');
-            const textToCopy = btn.getAttribute('data-copy') || codeEl?.textContent || '';
-            if (!textToCopy) return;
+    // 2. Universal Code Block Copy Buttons (delegated so modal code blocks also work)
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.code-copy-btn');
+        if (!btn) return;
+        const wrapper = btn.closest('.code-block-wrapper');
+        const codeEl = wrapper?.querySelector('code, pre');
+        const textToCopy = btn.getAttribute('data-copy') || codeEl?.textContent || '';
+        if (!textToCopy) return;
 
-            try {
-                await navigator.clipboard.writeText(textToCopy.trim());
-                const originalHtml = btn.innerHTML;
-                btn.classList.add('copied');
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.innerHTML = originalHtml;
-                }, 2000);
-            } catch (err) {
-                console.warn('Copy failed:', err);
-            }
-        });
+        try {
+            await navigator.clipboard.writeText(textToCopy.trim());
+            window.ugSocSound?.play('success');
+            const originalHtml = btn.innerHTML;
+            btn.classList.add('copied');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = originalHtml;
+            }, 2000);
+        } catch (err) {
+            console.warn('Copy failed:', err);
+        }
     });
 
     // 3. Subpage Generic Filter & Search (Tool Index, Archive, Blog, Log)
@@ -1504,6 +1749,7 @@ function initSubpageInteractions() {
             pill.addEventListener('click', () => {
                 filterPills.forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
+                window.ugSocSound?.play('click');
                 runFilter();
             });
         });
@@ -1513,12 +1759,13 @@ function initSubpageInteractions() {
         }
     });
 
-    // 4. Blog Article Modal Reader
+    // 4. Blog Article Modal Reader (with dynamic breadcrumb)
     const articleModal = document.getElementById('articleModal');
     if (articleModal) {
         const modalBackdrop = articleModal.querySelector('.article-modal-backdrop');
         const modalClose = articleModal.querySelector('.article-modal-close');
         const modalContent = document.getElementById('articleModalContent');
+        const modalBreadcrumb = document.getElementById('articleModalBreadcrumb');
 
         const closeArticle = () => {
             articleModal.classList.remove('active');
@@ -1534,9 +1781,14 @@ function initSubpageInteractions() {
                 const articleId = trigger.getAttribute('data-read-article');
                 const articleSource = document.getElementById(`article-data-${articleId}`);
                 if (articleSource && modalContent) {
+                    const cardTitle = trigger.querySelector('h2')?.textContent?.trim() || 'Article';
+                    if (modalBreadcrumb) {
+                        modalBreadcrumb.textContent = `UG-SOC / Blog / ${cardTitle}`;
+                    }
                     modalContent.innerHTML = articleSource.innerHTML;
                     articleModal.classList.add('active');
                     document.body.style.overflow = 'hidden';
+                    window.ugSocSound?.play('click');
                 }
             });
         });
@@ -1569,21 +1821,25 @@ function initSubpageInteractions() {
                 if (lightboxDownload) lightboxDownload.href = src;
                 vaultLightbox.classList.add('active');
                 document.body.style.overflow = 'hidden';
+                window.ugSocSound?.play('click');
             });
         });
     }
 
-    // 6. Global Escape handler for subpage modals
+    // 6. Initialize Case Study Terminal Simulations
+    initCaseStudySimulations();
+
+    // 7. Global Escape handler for subpage modals
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            const articleModal = document.getElementById('articleModal');
-            if (articleModal && articleModal.classList.contains('active')) {
-                articleModal.classList.remove('active');
+            const articleModalEl = document.getElementById('articleModal');
+            if (articleModalEl && articleModalEl.classList.contains('active')) {
+                articleModalEl.classList.remove('active');
                 document.body.style.overflow = '';
             }
-            const vaultLightbox = document.getElementById('vaultLightbox');
-            if (vaultLightbox && vaultLightbox.classList.contains('active')) {
-                vaultLightbox.classList.remove('active');
+            const vaultLightboxEl = document.getElementById('vaultLightbox');
+            if (vaultLightboxEl && vaultLightboxEl.classList.contains('active')) {
+                vaultLightboxEl.classList.remove('active');
                 document.body.style.overflow = '';
             }
         }

@@ -11,7 +11,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;500;700&display=swap"
         rel="stylesheet">
@@ -21,7 +20,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
     <script src="../js/scripts.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/tailwind.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -44,6 +43,10 @@
                 <a href="vault.html" class="subpage-link">Vault</a>
             </div>
             <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleTheme()" class="subpage-theme-btn" aria-label="Toggle theme"
+                    title="Toggle theme">
+                    <i id="subpageThemeIcon" class="fa-solid fa-moon"></i>
+                </button>
                 <a href="../index.html" class="subpage-exit-btn">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span class="hidden sm:inline">Portfolio</span>
@@ -52,10 +55,15 @@
         </nav>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 space-y-10" data-filter-group
+    <main class="subpage-shell max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 space-y-10" data-filter-group
         data-filter-target=".tool-card-item">
         <!-- Hero Header -->
         <header class="scroll-reveal space-y-4">
+            <nav aria-label="Breadcrumb" class="subpage-breadcrumb">
+                <a href="../index.html">UG-SOC</a>
+                <span>/</span>
+                <span class="text-soc-primary">Tool Index</span>
+            </nav>
             <div class="flex items-center gap-2 text-xs font-mono text-soc-primary uppercase tracking-wider">
                 <i class="fa-solid fa-terminal"></i>
                 <span>Command Reference & Documentation</span>

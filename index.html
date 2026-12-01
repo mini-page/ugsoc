@@ -27,7 +27,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;500;700&display=swap"
@@ -44,11 +43,11 @@
     <link rel="icon" href="pwa/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="pwa/manifest.json">
 
-    <!-- Tailwind Config -->
+    <!-- Early Theme Bootstrap (prevents flash of wrong theme) -->
     <script src="js/scripts.js"></script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pre-compiled Tailwind CSS + Custom Styles -->
+    <link rel="stylesheet" href="css/tailwind.min.css">
     <link rel="stylesheet" href="css/style.css">
 
     <!-- App Scripts (PDF.js is lazy-loaded dynamically on demand) -->
@@ -147,11 +146,16 @@
 
         <!-- HERO SECTION -->
         <header class="relative scroll-reveal" id="hero">
-            <div class="mb-6 flex flex-wrap gap-4 font-mono text-sm">
+            <div class="mb-6 flex flex-wrap items-center gap-3 font-mono text-sm">
                 <span
                     class="px-3 py-1 bg-soc-primary/10 text-soc-primary rounded-full font-bold border border-soc-primary/20">UG-SOC
                     v4.0</span>
-                <span class="px-3 py-1 bg-slate-50 text-slate-500 rounded-full">SECURITY AUTOMATION ENGINEER</span>
+                <span class="px-3 py-1 bg-slate-50 text-slate-600 rounded-full">SECURITY AUTOMATION ENGINEER</span>
+                <button type="button" onclick="toggleCommandPalette()" class="hero-command-pill"
+                    title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette or Terminal shortcuts">
+                    <span class="status-dot"></span>
+                    <span>Terminal Ready · Ctrl+K</span>
+                </button>
             </div>
 
             <h1
@@ -171,6 +175,10 @@
                     class="flex items-center gap-2 px-6 py-3 rounded-xl bg-black text-white font-bold hover:bg-gray-700 transition-colors">
                     <i class="fa-brands fa-github"></i> GitHub
                 </a>
+                <a href="https://cal.com/ug5711" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-2 px-6 py-3 rounded-xl bg-soc-primary text-white font-bold hover:opacity-90 transition-opacity shadow-lg shadow-soc-primary/20">
+                    <i class="fa-solid fa-calendar-check"></i> Schedule Call
+                </a>
                 <a href="http://t.me/@ug_5711" target="_blank" rel="noopener noreferrer"
                     class="flex items-center gap-2 px-6 py-3 rounded-xl bg-black text-white font-bold hover:bg-blue-500 transition-colors">
                     <i class="fa-brands fa-telegram"></i> Telegram
@@ -189,11 +197,26 @@
                 <a href="#projects"
                     class="px-3 py-2 rounded-lg bg-soc-primary/10 text-soc-primary border border-soc-primary/20 hover:bg-soc-primary/20 transition-colors">View
                     Projects</a>
-                <a href="#resume"
-                    class="px-3 py-2 rounded-lg bg-soc-accent/10 text-soc-accent border border-soc-accent/20 hover:bg-soc-accent/20 transition-colors">Download
+                <a href="./assets/UmangGupta_Resume.pdf" data-doc-pdf="./assets/UmangGupta_Resume.pdf" data-doc-title="Umang Gupta - Resume"
+                    class="px-3 py-2 rounded-lg bg-soc-accent/10 text-soc-accent border border-soc-accent/20 hover:bg-soc-accent/20 transition-colors">Preview
                     Resume</a>
+                <a href="#terminal"
+                    class="px-3 py-2 rounded-lg bg-sky-500/10 text-sky-600 border border-sky-500/20 hover:bg-sky-500/20 transition-colors">Launch
+                    Terminal</a>
                 <a href="#contact"
                     class="px-3 py-2 rounded-lg bg-soc-success/10 text-soc-success border border-soc-success/20 hover:bg-soc-success/20 transition-colors">Contact</a>
+            </div>
+
+            <!-- Recruiter Quick-Pitch Strip -->
+            <div class="mt-6 recruiter-strip text-xs font-mono">
+                <div class="flex flex-wrap items-center gap-2 text-slate-600">
+                    <span class="px-2 py-0.5 rounded bg-soc-success/15 text-soc-success font-bold">OPEN TO ROLES</span>
+                    <span>SOC / SecOps & Automation · Python · PowerShell · Windows Internals · CLI/TUI</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="pages/case-studies.html" class="text-soc-primary hover:underline font-bold">4 Case Studies →</a>
+                    <a href="pages/tool-index.html" class="text-soc-accent hover:underline font-bold">Tool Reference →</a>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-4 mt-8 hero-proof-grid">
@@ -947,10 +970,14 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-6 text-center">
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-6">
                 <a href="./assets/UmangGupta_Resume.pdf" data-doc-pdf="./assets/UmangGupta_Resume.pdf" data-doc-title="Umang Gupta - Resume" target="_blank" rel="noopener noreferrer"
                     class="inline-flex items-center text-sm font-mono text-soc-primary hover:text-soc-accent transition-colors font-bold">
                     Preview Resume PDF <i class="fa-solid fa-eye ml-2"></i>
+                </a>
+                <a href="https://cal.com/ug5711" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center text-sm font-mono text-soc-accent hover:text-soc-primary transition-colors font-bold">
+                    Schedule a Call <i class="fa-solid fa-calendar-check ml-2"></i>
                 </a>
             </div>
         </section>
@@ -1563,11 +1590,15 @@
                     <div class="terminal-status" id="terminalStatus" aria-hidden="false">
                         <span class="terminal-pill" data-terminal-theme>Theme</span>
                         <span class="terminal-pill" data-terminal-matrix>Matrix</span>
+                        <span class="terminal-pill" data-terminal-sound>Audio</span>
                     </div>
                 </div>
 
                 <div class="terminal-toolbar">
                     <button class="terminal-btn" data-terminal-cmd="help">help</button>
+                    <button class="terminal-btn" data-terminal-cmd="status">status</button>
+                    <button class="terminal-btn" data-terminal-cmd="whoami">whoami</button>
+                    <button class="terminal-btn" data-terminal-cmd="sound">sound</button>
                     <button class="terminal-btn" data-terminal-cmd="clear">clear</button>
                 </div>
 
@@ -1921,11 +1952,21 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- Skill Map Toggle -->
-    <button class="skillmap-toggle" type="button" aria-label="Open Skill Map" data-skillmap-toggle
-        onclick="toggleSkillMapPanel()">
-        <i class="fa-solid fa-map"></i>
-    </button>
+    <!-- Floating Quick-Dock (Skill Map, Terminal, Sound FX) -->
+    <div class="floating-dock" role="toolbar" aria-label="Quick utilities">
+        <button class="skillmap-toggle" type="button" aria-label="Open Skill Map" aria-expanded="false"
+            aria-controls="skillMapPanel" data-skillmap-toggle onclick="toggleSkillMapPanel()" title="Skill Heatmap">
+            <i class="fa-solid fa-map"></i>
+        </button>
+        <button id="terminalDockBtn" class="dock-btn" type="button" aria-label="Jump to Interactive Terminal"
+            title="Launch Interactive Terminal">
+            <i class="fa-solid fa-terminal"></i>
+        </button>
+        <button id="soundFxToggle" class="dock-btn" type="button" aria-label="Toggle Sound FX" aria-pressed="false"
+            title="Sound FX: OFF (Click to enable)">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+    </div>
 
     <!-- Skill Map Panel -->
     <div class="skillmap-panel" id="skillMapPanel" aria-hidden="true">

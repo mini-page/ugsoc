@@ -3,8 +3,8 @@
  * Provides offline functionality and performance optimization through caching
  */
 
-const CACHE_NAME = 'ug-soc-v1.2.0';
-const RUNTIME_CACHE = 'ug-soc-runtime-v1.2.0';
+const CACHE_NAME = 'ug-soc-v1.3.0';
+const RUNTIME_CACHE = 'ug-soc-runtime-v1.3.0';
 
 // Resources to cache immediately
 const PRECACHE_URLS = [
@@ -17,6 +17,7 @@ const PRECACHE_URLS = [
     './pages/vault.html',
     './pages/arc.html',
     './pages/log.html',
+    './css/tailwind.min.css',
     './css/style.css',
     './js/scripts.js',
     './js/CommandPalette.js',
