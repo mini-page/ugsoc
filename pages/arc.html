@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UG-SOC | Legacy Drops & Technical Archive</title>
+    <title>UG-SOC | Technical &amp; Design Archive</title>
     <meta name="description"
-        content="Historic security prototypes, retired automation scripts, research milestones, and legacy code snapshots by Umang Gupta.">
+        content="Preserved UI/UX studies, software prototypes, workflow utilities, and security lab experiments by Umang Gupta.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,23 +66,23 @@
             </nav>
             <div class="flex items-center gap-2 text-xs font-mono text-amber-400 uppercase tracking-wider">
                 <i class="fa-solid fa-box-archive"></i>
-                <span>Technical Preservation & Project Vault</span>
+                <span>Prototypes, Design Studies &amp; Legacy Drops · Updated Dec 2026</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-100">
-                Legacy Drops & Archive
+                Design &amp; Engineering Archive
             </h1>
             <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                A preserved catalog of foundational research scripts, retired CLI utilities, architectural milestones, and experimental tools that led to modern UG-SOC capabilities.
+                Foundational UI experiments, early software builds, workflow automation prototypes, and security research scripts that shaped modern UG-SOC systems.
             </p>
 
             <!-- Search and Filter Bar -->
             <div class="pt-4 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div class="filter-pills-bar">
-                    <button class="filter-pill active" data-category="all">All Archives (7)</button>
-                    <button class="filter-pill" data-category="prototype">Prototypes</button>
-                    <button class="filter-pill" data-category="security">Security</button>
-                    <button class="filter-pill" data-category="scripts">Scripts</button>
-                    <button class="filter-pill" data-category="milestone">Milestones</button>
+                    <button class="filter-pill active" data-category="all">All Archives (10)</button>
+                    <button class="filter-pill" data-category="uiux">UI/UX &amp; Design</button>
+                    <button class="filter-pill" data-category="software">Software Builds</button>
+                    <button class="filter-pill" data-category="workflows">Systems &amp; Workflows</button>
+                    <button class="filter-pill" data-category="security">Security Lab</button>
                 </div>
 
                 <div class="subpage-search-bar">
@@ -92,15 +92,72 @@
                 </div>
             </div>
 
-            <div class="filter-count text-xs font-mono text-slate-500">Showing 7 of 7 entries</div>
+            <div class="filter-count text-xs font-mono text-slate-500">Showing 10 of 10 entries</div>
         </header>
 
         <!-- Archive Entries Grid -->
         <section class="grid md:grid-cols-2 gap-6 scroll-reveal">
 
-            <!-- Entry 1 -->
+            <!-- Entry 1: Cleanify Swipe Prototype (UI/UX) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="prototype security" data-search="recon-collector python bash subdomain enumeration osint dns scrape 2023">
+                data-category="uiux software" data-search="cleanify figma swipe card gesture prototype android compose ui 2025">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Q2 2025</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">UI/UX Prototype</span>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">cleanify-gesture-proto</h2>
+                    <p class="text-sm text-slate-400">
+                        Interactive Figma wireframe and Android Compose motion prototype validating single-hand thumb-arc swipe thresholds and color-coded triage feedback.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>Figma · Jetpack Motion</span>
+                    <span class="text-slate-500">Evolved into Cleanify App</span>
+                </div>
+            </div>
+
+            <!-- Entry 2: Dual-Theme Token Lab (UI/UX) -->
+            <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
+                data-category="uiux workflows" data-search="design token lab light dark contrast typography accessibility wcag css 2025">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Q4 2025</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Design System</span>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">design-token-lab-v1</h2>
+                    <p class="text-sm text-slate-400">
+                        Early CSS custom property token sheet pairing calm glass surfaces with WCAG AA contrast targets across Light and Dark themes without flicker.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>CSS Variables · Contrast Tokens</span>
+                    <span class="text-slate-500">Powers UG-SOC v4.1</span>
+                </div>
+            </div>
+
+            <!-- Entry 3: trackify Alpha Schema (Software) -->
+            <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
+                data-category="software uiux" data-search="trackify typescript nextjs wellness schema dashboard v0 2025">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Q3 2025</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">Software Build</span>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">trackify-alpha-schema</h2>
+                    <p class="text-sm text-slate-400">
+                        Initial React component library and unified TypeScript storage model unifying water intake, mood journaling, and sleep metrics.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>TypeScript · React</span>
+                    <span class="text-slate-500">Shipped in trackify</span>
+                </div>
+            </div>
+
+            <!-- Entry 4: recon-collector-v1 (Workflows & Security) -->
+            <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
+                data-category="workflows security" data-search="recon-collector python bash subdomain enumeration osint dns scrape 2023">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q2 2023</span>
@@ -108,7 +165,7 @@
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">recon-collector-v1</h2>
                     <p class="text-sm text-slate-400">
-                        Early Python and Bash pipeline automating multi-source DNS enumeration, Certificate Transparency log parsing (crt.sh), and active HTTP status probe collection.
+                        Early Python and Bash pipeline automating multi-source DNS enumeration, Certificate Transparency parsing, and live HTTP status checks.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
@@ -117,28 +174,28 @@
                 </div>
             </div>
 
-            <!-- Entry 2 -->
+            <!-- Entry 5: port-watcher-daemon (Security) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="security scripts" data-search="port-watcher-daemon raw socket monitor listening ports intrusion detection 2023">
+                data-category="security workflows" data-search="port-watcher-daemon socket monitor listening ports intrusion detection 2023">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q3 2023</span>
-                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Archived Tool</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Archived Utility</span>
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">port-watcher-daemon</h2>
                     <p class="text-sm text-slate-400">
-                        Lightweight daemon polling the Windows TCP/IP stack at 1-second intervals to detect unauthorized bind calls or transient reverse shells spawned by malicious payloads.
+                        Lightweight Windows daemon polling the TCP/IP stack at 1-second intervals to flag unexpected bind calls or transient reverse shells.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>PowerShell / Win32 Netstat</span>
+                    <span>PowerShell / Netstat</span>
                     <span class="text-slate-500">Standalone Prototype</span>
                 </div>
             </div>
 
-            <!-- Entry 3 -->
+            <!-- Entry 6: hash-hunter-cli (Software & Security) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="prototype security" data-search="hash-hunter-cli multithreaded sha256 virustotal file integrity 2024">
+                data-category="software security" data-search="hash-hunter-cli multithreaded sha256 file integrity python 2024">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q1 2024</span>
@@ -146,26 +203,26 @@
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">hash-hunter-cli</h2>
                     <p class="text-sm text-slate-400">
-                        High-throughput directory scanner computing concurrent MD5, SHA-1, and SHA-256 digests with asynchronous VirusTotal threat intelligence lookup caching.
+                        Concurrent directory scanner computing MD5, SHA-1, and SHA-256 digests with cached lookup verification for rapid triage.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>Python / Requests</span>
+                    <span>Python / ThreadPool</span>
                     <span class="text-slate-500">Integrated into Toolkit</span>
                 </div>
             </div>
 
-            <!-- Entry 4 -->
+            <!-- Entry 7: wifi-audit-suite (Security Lab) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="security scripts" data-search="wifi-audit-suite 802.11 monitor mode packet capture pcap aircrack 2024">
+                data-category="security" data-search="wifi-audit-suite 802.11 monitor mode packet capture pcap aircrack 2024">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q2 2024</span>
-                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Archived Script</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Lab Script</span>
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">wifi-audit-suite</h2>
                     <p class="text-sm text-slate-400">
-                        Educational Bash wrapper suite for managing wireless interfaces, placing chipset into monitor mode, and capturing 4-way WPA2 handshakes for lab penetration testing.
+                        Educational Bash wrapper automating wireless interface monitor mode toggling and packet capture workflows for authorized lab testing.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
@@ -174,9 +231,9 @@
                 </div>
             </div>
 
-            <!-- Entry 5 -->
+            <!-- Entry 8: win-hardening-baseline (Workflows & Security) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="scripts security" data-search="win-hardening-baseline cis benchmark workstation registry group policy 2024">
+                data-category="workflows security" data-search="win-hardening-baseline cis benchmark workstation registry powershell 2024">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q3 2024</span>
@@ -184,37 +241,37 @@
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">win-hardening-baseline</h2>
                     <p class="text-sm text-slate-400">
-                        Automated CIS Level 1 hardening script applying defensive Group Policy registry values: disabling LLMNR/NBT-NS, forcing SMB signing, and enforcing strict UAC behavior.
+                        Repeatable Windows hardening script disabling legacy LLMNR/NBT-NS resolution, enforcing SMB signing, and standardizing workstation baseline checks.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>PowerShell / Registry</span>
-                    <span class="text-slate-500">Enterprise Baseline</span>
+                    <span>PowerShell / Policy</span>
+                    <span class="text-slate-500">Baseline Template</span>
                 </div>
             </div>
 
-            <!-- Entry 6 -->
+            <!-- Entry 9: payload-sandbox-logger (Security Lab) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="prototype security" data-search="payload-sandbox-logger api hook syscall dll injection reverse engineering 2025">
+                data-category="security software" data-search="payload-sandbox-logger api hook syscall analysis reverse engineering 2025">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q1 2025</span>
-                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">Research Milestone</span>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">Research Milestone</span>
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">payload-sandbox-logger</h2>
                     <p class="text-sm text-slate-400">
-                        Experimental research utility hooking sensitive Win32 API endpoints (<code class="font-mono text-xs">CreateRemoteThread</code>, <code class="font-mono text-xs">VirtualAllocEx</code>) inside sandboxed processes to record injection patterns.
+                        Research utility logging sensitive Win32 API endpoints inside controlled lab VMs to study application behavior and abuse prevention.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>C++ / Detours Hooking</span>
-                    <span class="text-slate-500">Malware Analysis Lab</span>
+                    <span>Win32 Internals</span>
+                    <span class="text-slate-500">Sandboxed Analysis</span>
                 </div>
             </div>
 
-            <!-- Entry 7 -->
+            <!-- Entry 10: legacy-portfolio-v1 (UI/UX & Milestone) -->
             <div class="archive-card-item glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4"
-                data-category="milestone" data-search="legacy-portfolio-v1 terminal prototype web html css 2024">
+                data-category="uiux workflows" data-search="legacy-portfolio-v1 terminal prototype web html css 2024">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-slate-400">Q4 2024</span>
@@ -222,11 +279,11 @@
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">legacy-portfolio-v1</h2>
                     <p class="text-sm text-slate-400">
-                        The original proof-of-concept interactive terminal interface for the UG-SOC security operations console. Evolved into the modern high-performance portfolio.
+                        Original proof-of-concept interactive terminal portfolio that evolved into the current multidisciplinary UG-SOC v4.1 platform.
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>Vanilla JS / HTML5</span>
+                    <span>HTML5 / Vanilla JS</span>
                     <span class="text-slate-500">Foundation of UG-SOC</span>
                 </div>
             </div>
@@ -239,14 +296,14 @@
         <div class="subpage-footer-container">
             <div class="space-y-2">
                 <div class="font-display font-bold text-lg text-slate-200">
-                    UG<span class="text-soc-primary">-SOC</span> System Console
+                    UG<span class="text-soc-primary">-SOC</span> Console
                 </div>
                 <p class="text-xs text-slate-500 max-w-sm">
-                    Security operations, automation engineering, and systems research by Umang Gupta.
+                    UI/UX design, software engineering, workflow architecture, and security systems by Umang Gupta.
                 </p>
                 <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 mt-2">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Console Status: Online & Operational</span>
+                    <span>Console Status: Online &amp; Operational</span>
                 </div>
             </div>
 

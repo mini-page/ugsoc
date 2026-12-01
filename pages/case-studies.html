@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UG-SOC | Engineering Case Studies</title>
+    <title>UG-SOC | Case Studies — UI/UX, Software, Systems &amp; Security</title>
     <meta name="description"
-        content="In-depth architectural case studies on security tooling, Windows internals, and operational automation by Umang Gupta.">
+        content="Architectural, UI/UX, software engineering, and security case studies by Umang Gupta spanning mobile interfaces, full-stack web apps, CLI orchestration, and security tooling.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,8 @@
         </nav>
     </header>
 
-    <main class="subpage-shell max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 space-y-12">
+    <main class="subpage-shell max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 space-y-12" data-filter-group
+        data-filter-target=".case-study-card">
         <!-- Hero Header -->
         <header class="scroll-reveal space-y-4">
             <nav aria-label="Breadcrumb" class="subpage-breadcrumb">
@@ -65,28 +66,49 @@
             </nav>
             <div class="flex items-center gap-2 text-xs font-mono text-soc-primary uppercase tracking-wider">
                 <i class="fa-solid fa-microchip"></i>
-                <span>Systems Architecture & Engineering Impact</span>
+                <span>Architecture, Product UX &amp; Engineering Impact · Updated Dec 2026</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-100">
-                Technical Case Studies
+                Multidisciplinary Case Studies
             </h1>
             <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Examining the engineering decisions, performance benchmarks, and security trade-offs behind custom
-                automation tools, forensic utilities, and infrastructure orchestration.
+                Examining interaction decisions, software architecture, workflow design, and security engineering across 6 flagship builds—complete with live execution simulations.
             </p>
+
+            <!-- Discipline Filter Bar -->
+            <div class="pt-4 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                <div class="filter-pills-bar">
+                    <button class="filter-pill active" data-category="all">All Case Studies (6)</button>
+                    <button class="filter-pill" data-category="uiux">UI/UX &amp; Product</button>
+                    <button class="filter-pill" data-category="software">Software &amp; Mobile</button>
+                    <button class="filter-pill" data-category="systems">Systems &amp; Workflows</button>
+                    <button class="filter-pill" data-category="security">Security &amp; SOC</button>
+                </div>
+
+                <div class="subpage-search-bar">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
+                    <input type="text" class="subpage-search-input" placeholder="Filter case studies..."
+                        aria-label="Filter case studies">
+                </div>
+            </div>
+
+            <div class="filter-count text-xs font-mono text-slate-500">Showing 6 of 6 case studies</div>
         </header>
 
-        <!-- Case Study 01: asllock -->
-        <section class="scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+        <!-- Case Study 01: Cleanify (UI/UX + Android Dev) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="uiux software" data-search="cleanify android kotlin jetpack swipe ui ux privacy deduplication mobile">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                 <div>
-                    <span class="text-xs font-mono text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-full border border-pink-500/20">Case Study 01</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">asllock — Windows Access Control & NTFS TUI</h2>
+                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">Case Study 01 · UI/UX &amp; Mobile Dev</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Cleanify — Gesture UX &amp; Privacy-First Android App</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="https://github.com/mini-page/asllock" target="_blank" rel="noopener noreferrer"
-                        class="subpage-exit-btn">
-                        <i class="fa-brands fa-github"></i> Repository
+                    <a href="https://home-cleanify.vercel.app/" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                    </a>
+                    <a href="https://github.com/mini-page/Cleanify" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
                     </a>
                 </div>
             </div>
@@ -95,90 +117,67 @@
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Administrators frequently corrupt NTFS Discretionary Access Control Lists (DACLs) with manual <code class="text-soc-primary font-mono text-xs">icacls</code> invocations. Fragile commands lack dry-run validation, and accidental inheritance breaks lead to critical service lockouts or privilege leaks.
+                        Conventional mobile cleaner utilities overwhelm users with cluttered checkboxes, intrusive ad popups, and questionable background telemetry permissions just to remove duplicate media.
                     </p>
                 </div>
                 <div class="space-y-2">
-                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Solution</span>
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">UX &amp; Software Solution</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Engineered a keyboard-driven Terminal User Interface (TUI) interacting directly with the Win32 Security API via .NET. It evaluates ACE canonical order, previews inheritance changes in memory, and provides instant preset profiles (Lockdown, Read-Only, Admin-Exclusive).
+                        Designed a calm, single-hand swipe-to-sort gesture interface paired with Kotlin &amp; Jetpack Compose. Local perceptual similarity hashing groups duplicate media strictly offline via Android Scoped Storage APIs.
                     </p>
                 </div>
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Reduced folder permission audits from 12 minutes to under 45 seconds. Zero accidental administrative lockouts across hundreds of automated test suites due to atomic pre-flight transaction verification.
+                        Turns tedious gallery maintenance into a fast 2-minute flow, reclaiming gigabytes of storage with zero cloud uploads, zero ad SDKs, and reversible staging before deletion.
                     </p>
                 </div>
             </div>
 
-            <!-- Before / After Matrix -->
-            <div class="grid sm:grid-cols-2 gap-4 pt-2">
-                <div class="glass-panel p-5 rounded-xl border border-red-500/20 bg-red-950/10 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-mono text-red-400 font-bold uppercase">
-                        <i class="fa-solid fa-triangle-exclamation"></i> Legacy Manual Workflow
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
-                        <li>Multi-step CLI syntax with obscure numeric mask flags (<code class="font-mono">/grant:r</code>).</li>
-                        <li>No rollback when operations fail mid-tree on locked files.</li>
-                        <li>High risk of unauthenticated write permission inheritance.</li>
-                    </ul>
-                </div>
-                <div class="glass-panel p-5 rounded-xl border border-emerald-500/20 bg-emerald-950/10 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase">
-                        <i class="fa-solid fa-circle-check"></i> asllock TUI Engine
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
-                        <li>Instant single-key preset locks with visual DACL inspection.</li>
-                        <li>Pre-commit diff preview of all Access Control Entries.</li>
-                        <li>Automated ACL backup prior to executing any write metadata.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Interactive Output Simulation -->
             <div class="sim-terminal">
                 <div class="sim-terminal-bar">
-                    <span class="text-xs font-mono text-slate-400">asllock — live execution simulation</span>
+                    <span class="text-xs font-mono text-slate-400">Cleanify — offline Scoped Storage &amp; UX pipeline</span>
                     <button type="button" class="sim-run-btn" data-sim-run>
                         <i class="fa-solid fa-play"></i> Run Demo
                     </button>
                 </div>
                 <div class="sim-terminal-body">
-                    <div class="sim-line sim-line--cmd">$ asllock --path "C:\ConfidentialShare" --preset lockdown --dry-run</div>
-                    <div class="sim-line text-slate-400">Click "Run Demo" to simulate transactional ACL pre-flight verification...</div>
+                    <div class="sim-line sim-line--cmd">$ cleanify-engine --scan-scoped --perceptual-hash --offline</div>
+                    <div class="sim-line text-slate-400">Click "Run Demo" to observe local privacy-first deduplication...</div>
                 </div>
                 <script type="application/json">
 [
-  {"text": "$ asllock --path \"C:\\ConfidentialShare\" --preset lockdown --dry-run", "cls": "sim-line--cmd", "delay": 50},
-  {"text": "[*] Loading Win32 Security Descriptor for C:\\ConfidentialShare...", "cls": "sim-line--info", "delay": 240},
-  {"text": "[!] Anomaly found: NT AUTHORITY\\Authenticated Users has Modify inheritance", "cls": "sim-line--warn", "delay": 320},
-  {"text": "[+] Snapshot saved -> .asllock_backup_20261201.dacl (checksum verified)", "cls": "sim-line--ok", "delay": 260},
-  {"text": "[*] Applying Lockdown Preset (Admin-Exclusive, Protected DACL)...", "cls": "sim-line--info", "delay": 280},
-  {"text": "[✓] Canonical ACE ordering verified. Zero service account lockouts detected.", "cls": "sim-line--ok", "delay": 260}
+  {"text": "$ cleanify-engine --scan-scoped --perceptual-hash --offline", "cls": "sim-line--cmd", "delay": 50},
+  {"text": "[*] Network sandbox verified: 0 outbound sockets, 0 telemetry SDKs.", "cls": "sim-line--ok", "delay": 240},
+  {"text": "[*] Computing dHash perceptual fingerprints across DCIM & Downloads...", "cls": "sim-line--info", "delay": 280},
+  {"text": "[!] Grouped 312 burst/duplicate media clusters into Swipe Deck.", "cls": "sim-line--warn", "delay": 280},
+  {"text": "[✓] Safely queued 3.42 GB for user-confirmed reclamation.", "cls": "sim-line--ok", "delay": 240}
 ]
                 </script>
             </div>
 
             <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">C# / PowerShell</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Win32 Security API</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">NTFS ACLs</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">ANSI TUI</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Figma / Gesture UX</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Kotlin / Jetpack</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Scoped Storage API</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Offline Deduplication</span>
             </div>
         </section>
 
-        <!-- Case Study 02: TheSecretJuice -->
-        <section class="scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+        <!-- Case Study 02: UG-SOC v4 Platform (UI/UX + Systems) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="uiux systems software" data-search="ug-soc design system ats resume pdf viewer performance pwa tailwind vanilla js">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                 <div>
-                    <span class="text-xs font-mono text-soc-primary bg-soc-primary/10 px-2.5 py-1 rounded-full border border-soc-primary/20">Case Study 02</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">TheSecretJuice — SecOps Automation & CLI Suite</h2>
+                    <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/20">Case Study 02 · Design Systems &amp; Web Architecture</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">UG-SOC Platform — Calm Design System &amp; Role ATS Engine</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"
-                        class="subpage-exit-btn">
-                        <i class="fa-brands fa-github"></i> Repository
+                    <a href="https://ugsoc.vercel.app/" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-solid fa-globe"></i> Live Site
+                    </a>
+                    <a href="https://github.com/mini-page/ugsoc" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
                     </a>
                 </div>
             </div>
@@ -187,24 +186,157 @@
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Security analysts waste valuable triage time copying outputs between disparate CLI binaries, parsing unstructured strings, and remembering dozens of unrelated command-line parameters during incident escalation.
+                        A noisy hero section, artificial 1-second loader delay, render-blocking CDN scripts (PDF.js + Tailwind JIT), and single-role framing diluted focus across UI/UX, software, systems, and security visitors.
                     </p>
                 </div>
                 <div class="space-y-2">
-                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Solution</span>
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Design &amp; Systems Solution</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Architected an extensible PowerShell module suite providing standardized pipeline-driven cmdlets. Unified recon sweeps, hash verification, DNS inspection, and privilege checks under a single cohesive syntax with tab completion.
+                        Redesigned Hero around generous whitespace and role pills, precompiled Tailwind CSS to 37 KB, lazy-loaded PDF.js on demand inside a popup reader, and built a dynamic Role Resume Switcher serving 5 targeted ATS PDFs.
                     </p>
                 </div>
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Replaced over 20 disparate scripts with one unified module. Enabled structured JSON streaming directly into incident management systems, accelerating standard host triage by 65%.
+                        Eliminated over 600 KB of critical-path script execution and 27.1 MB of oversized assets, achieved full Light/Dark WCAG contrast parity across 7 pages, and enabled 1-click role-matched PDF delivery.
                     </p>
                 </div>
             </div>
 
-            <!-- Interactive Output Simulation -->
+            <div class="sim-terminal">
+                <div class="sim-terminal-bar">
+                    <span class="text-xs font-mono text-slate-400">UG-SOC — critical-path optimization &amp; ATS audit</span>
+                    <button type="button" class="sim-run-btn" data-sim-run>
+                        <i class="fa-solid fa-play"></i> Run Demo
+                    </button>
+                </div>
+                <div class="sim-terminal-body">
+                    <div class="sim-line sim-line--cmd">$ node audit_platform.js --pages=7 --resumes=5</div>
+                    <div class="sim-line text-slate-400">Click "Run Demo" to inspect build &amp; ATS verification output...</div>
+                </div>
+                <script type="application/json">
+[
+  {"text": "$ node audit_platform.js --pages=7 --resumes=5", "cls": "sim-line--cmd", "delay": 50},
+  {"text": "[*] Compiling static utility stylesheet -> css/tailwind.min.css (37.49 KB)", "cls": "sim-line--info", "delay": 240},
+  {"text": "[*] Verifying theme parity & contrast tokens across Light/Dark modes...", "cls": "sim-line--info", "delay": 260},
+  {"text": "[+] Verified 5 single-page single-column ATS vector PDFs (UI/UX, Dev, Systems, Sec, Master)", "cls": "sim-line--ok", "delay": 280},
+  {"text": "[✓] Service Worker cache v1.4.0 ready: 39 assets verified, 0 render blockers.", "cls": "sim-line--ok", "delay": 240}
+]
+                </script>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Design Tokens</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">PWA Service Worker</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">PDF.js Dynamic Loader</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Static Tailwind Build</span>
+            </div>
+        </section>
+
+        <!-- Case Study 03: trackify (Software Dev + UI/UX) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="software uiux" data-search="trackify nextjs typescript react wellness dashboard components full stack">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+                <div>
+                    <span class="text-xs font-mono text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20">Case Study 03 · Full-Stack Software &amp; Dashboard UX</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">trackify — Unified Wellness Platform (Next.js &amp; TypeScript)</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="https://github.com/mini-page/trackify" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Daily habits like hydration, sleep quality, mood, and nutrition typically live in disconnected single-purpose apps with inconsistent data formats and noisy onboarding screens.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Software &amp; UX Solution</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Engineered a modular Next.js &amp; TypeScript application with unified metric schemas, predictable React state components, and one-tap daily logging cards structured for zero visual fatigue.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Consolidated 4 disparate daily logs into one coherent workspace, slashing logging friction and giving users instant cross-habit trend clarity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="sim-terminal">
+                <div class="sim-terminal-bar">
+                    <span class="text-xs font-mono text-slate-400">trackify — TypeScript schema &amp; daily aggregation</span>
+                    <button type="button" class="sim-run-btn" data-sim-run>
+                        <i class="fa-solid fa-play"></i> Run Demo
+                    </button>
+                </div>
+                <div class="sim-terminal-body">
+                    <div class="sim-line sim-line--cmd">$ npx tsc --noEmit &amp;&amp; node summarize_day.js</div>
+                    <div class="sim-line text-slate-400">Click "Run Demo" to simulate typed telemetry aggregation...</div>
+                </div>
+                <script type="application/json">
+[
+  {"text": "$ npx tsc --noEmit && node summarize_day.js", "cls": "sim-line--cmd", "delay": 50},
+  {"text": "[*] Typechecking WellnessEntry schemas across 4 modules... 0 errors.", "cls": "sim-line--ok", "delay": 240},
+  {"text": "[*] Hydrating dashboard slice: Hydration (2.4L) · Sleep (7.5h) · Mood (Focused)", "cls": "sim-line--info", "delay": 260},
+  {"text": "[✓] Rendered unified daily timeline snapshot in 14ms.", "cls": "sim-line--ok", "delay": 240}
+]
+                </script>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Next.js</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">TypeScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">React Components</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Dashboard UX</span>
+            </div>
+        </section>
+
+        <!-- Case Study 04: TheSecretJuice (Systems + Security) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="systems security software" data-search="thesecretjuice powershell cli workflow secops triage automation">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+                <div>
+                    <span class="text-xs font-mono text-soc-primary bg-soc-primary/10 px-2.5 py-1 rounded-full border border-soc-primary/20">Case Study 04 · Workflow Design &amp; SecOps CLI</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">TheSecretJuice — Modular CLI &amp; Workflow Suite</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="https://the-secret-juice.vercel.app/" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                    </a>
+                    <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Engineers and analysts lose momentum switching between fragmented CLI binaries, copying unstructured text output, and recalling inconsistent parameter conventions during urgent triage.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Architecture Solution</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Designed a pipeline-driven PowerShell module unifying recon sweeps, file hashing, host checks, and structured JSON output streaming behind ergonomic verbs and tab completion.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Consolidated over 20 standalone scripts into one extensible workflow layer—accelerating routine diagnostics and SIEM-ready triage output.
+                    </p>
+                </div>
+            </div>
+
             <div class="sim-terminal">
                 <div class="sim-terminal-bar">
                     <span class="text-xs font-mono text-slate-400">TheSecretJuice — triage pipeline simulation</span>
@@ -214,7 +346,7 @@
                 </div>
                 <div class="sim-terminal-body">
                     <div class="sim-line sim-line--cmd">PS&gt; juice triage -Target 10.10.24.0/24 | Export-SiemStream</div>
-                    <div class="sim-line text-slate-400">Click "Run Demo" to preview structured SecOps triage streaming...</div>
+                    <div class="sim-line text-slate-400">Click "Run Demo" to preview structured triage streaming...</div>
                 </div>
                 <script type="application/json">
 [
@@ -229,23 +361,23 @@
 
             <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
                 <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">PowerShell Core</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Pipeline Architecture</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Incident Triage</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">JSON Streams</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Workflow Pipelines</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">JSON Telemetry</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">SecOps Triage</span>
             </div>
         </section>
 
-        <!-- Case Study 03: SyncMaster -->
-        <section class="scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+        <!-- Case Study 05: SyncMaster (Systems & Workflow Design) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="systems software uiux" data-search="syncmaster robocopy backup workflow mirror shadow copy vss scheduling">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                 <div>
-                    <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">Case Study 03</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">SyncMaster — Enterprise Backup & Robocopy Orchestrator</h2>
+                    <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">Case Study 05 · Systems &amp; Guided Workflow UI</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">SyncMaster — Guided Backup &amp; Robocopy Orchestrator</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="https://github.com/mini-page/SyncMaster" target="_blank" rel="noopener noreferrer"
-                        class="subpage-exit-btn">
-                        <i class="fa-brands fa-github"></i> Repository
+                    <a href="https://github.com/mini-page/SyncMaster" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
                     </a>
                 </div>
             </div>
@@ -254,27 +386,26 @@
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Windows Robocopy is famously resilient but completely lacks graphical visibility, error alerting, real-time progress feedback, or smart exclusion of dangerous junction loops and volatile temp caches.
+                        Windows Robocopy is fast and reliable, yet its raw CLI offers minimal visual progress, obtuse flag syntax, and zero safeguard against accidental destructive mirror targets or junction loops.
                     </p>
                 </div>
                 <div class="space-y-2">
-                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Solution</span>
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Workflow Solution</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Created a lightweight orchestrator with multi-threaded mirror queuing, automatic permission preservation flags (<code class="text-soc-primary font-mono text-xs">/COPYALL</code>), VSS volume shadow copy integration, and automated verification hash checks.
+                        Wrapped Robocopy with a guided interactive workflow, pre-flight target checks, Volume Shadow Copy (VSS) support for open files, automated job scheduling, and clean human-readable logs.
                     </p>
                 </div>
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Zero data loss during multiple high-capacity volume migrations. Automatic retry queues with exponential backoff prevent network timeouts from failing multi-terabyte synchronization jobs.
+                        Turned intimidating CLI replication into repeatable, low-error backup workflows with zero data loss and predictable retry recovery.
                     </p>
                 </div>
             </div>
 
-            <!-- Interactive Output Simulation -->
             <div class="sim-terminal">
                 <div class="sim-terminal-bar">
-                    <span class="text-xs font-mono text-slate-400">SyncMaster — VSS & Robocopy mirror simulation</span>
+                    <span class="text-xs font-mono text-slate-400">SyncMaster — VSS &amp; Robocopy mirror simulation</span>
                     <button type="button" class="sim-run-btn" data-sim-run>
                         <i class="fa-solid fa-play"></i> Run Demo
                     </button>
@@ -295,24 +426,24 @@
             </div>
 
             <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Robocopy Engine</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Volume Shadow Copy (VSS)</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Delta Mirroring</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Multi-Threading</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Guided UX</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Robocopy / VSS</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Scheduled Workflows</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Audit Logging</span>
             </div>
         </section>
 
-        <!-- Case Study 04: Cleanify -->
-        <section class="scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+        <!-- Case Study 06: asllock (Security & Systems) -->
+        <section class="case-study-card scroll-reveal glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6"
+            data-category="security systems" data-search="asllock windows ntfs acl permissions icacls tui hardening security">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                 <div>
-                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">Case Study 04</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Cleanify — Privacy-First Android Optimization Engine</h2>
+                    <span class="text-xs font-mono text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-full border border-pink-500/20">Case Study 06 · Security Tooling &amp; Systems</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">asllock — Windows Access Control &amp; NTFS Security TUI</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="https://github.com/mini-page/Cleanify" target="_blank" rel="noopener noreferrer"
-                        class="subpage-exit-btn">
-                        <i class="fa-brands fa-github"></i> Repository
+                    <a href="https://github.com/mini-page/asllock" target="_blank" rel="noopener noreferrer" class="subpage-exit-btn">
+                        <i class="fa-brands fa-github"></i> Repo
                     </a>
                 </div>
             </div>
@@ -321,51 +452,71 @@
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Challenge</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Commercial Android "cleaner" applications are notorious privacy liabilities: injecting intrusive ad telemetry, uploading file indexes to remote servers, and demanding invasive root permissions.
+                        Manual <code class="text-soc-primary font-mono text-xs">icacls</code> edits lack pre-commit preview and frequently corrupt NTFS inheritance or lock out administrative accounts mid-command.
                     </p>
                 </div>
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Solution</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Engineered a 100% offline cleanup utility adhering strictly to modern Android Scoped Storage paradigms. Implemented zero-telemetry local perceptual hashing to detect duplicate photos and residual cache without external network requests.
+                        Engineered a keyboard-first Terminal UI wrapping Win32 Security Descriptors. Evaluates canonical ACE ordering, captures backup DACL snapshots automatically, and offers verified lockdown presets.
                     </p>
                 </div>
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">The Impact</span>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Reclaims an average of 3.2 GB of storage per installation with zero user privacy compromise. Operates completely offline with transparent open-source code and zero tracking SDKs.
+                        Cut folder hardening audits from 12 minutes to under 45 seconds while eliminating accidental privilege lockouts via pre-flight verification.
                     </p>
                 </div>
             </div>
 
-            <!-- Interactive Output Simulation -->
+            <!-- Before / After Matrix -->
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="glass-panel p-5 rounded-xl border border-red-500/20 bg-red-950/10 space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-mono text-red-400 font-bold uppercase">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Legacy Manual Workflow
+                    </div>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Multi-step CLI syntax with obscure mask flags (<code class="font-mono">/grant:r</code>).</li>
+                        <li>No automatic rollback on mid-tree file locks.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-emerald-500/20 bg-emerald-950/10 space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase">
+                        <i class="fa-solid fa-circle-check"></i> asllock TUI Engine
+                    </div>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Instant single-key preset locks with visual DACL diffing.</li>
+                        <li>Automated ACL backup prior to executing any write metadata.</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="sim-terminal">
                 <div class="sim-terminal-bar">
-                    <span class="text-xs font-mono text-slate-400">Cleanify — offline Scoped Storage scan simulation</span>
+                    <span class="text-xs font-mono text-slate-400">asllock — live execution simulation</span>
                     <button type="button" class="sim-run-btn" data-sim-run>
                         <i class="fa-solid fa-play"></i> Run Demo
                     </button>
                 </div>
                 <div class="sim-terminal-body">
-                    <div class="sim-line sim-line--cmd">$ cleanify-engine --scan-scoped --perceptual-hash --offline</div>
-                    <div class="sim-line text-slate-400">Click "Run Demo" to observe local privacy-first deduplication...</div>
+                    <div class="sim-line sim-line--cmd">$ asllock --path "C:\ConfidentialShare" --preset lockdown --dry-run</div>
+                    <div class="sim-line text-slate-400">Click "Run Demo" to simulate transactional ACL verification...</div>
                 </div>
                 <script type="application/json">
 [
-  {"text": "$ cleanify-engine --scan-scoped --perceptual-hash --offline", "cls": "sim-line--cmd", "delay": 50},
-  {"text": "[*] Network sandbox verified: 0 outbound sockets, 0 telemetry SDKs.", "cls": "sim-line--ok", "delay": 240},
-  {"text": "[*] Computing dHash perceptual fingerprints across DCIM & Downloads...", "cls": "sim-line--info", "delay": 280},
-  {"text": "[!] Found 312 duplicate media assets & 1.94 GB stale build caches.", "cls": "sim-line--warn", "delay": 280},
-  {"text": "[✓] Safely queued 3.42 GB for user-confirmed reclamation.", "cls": "sim-line--ok", "delay": 240}
+  {"text": "$ asllock --path \"C:\\ConfidentialShare\" --preset lockdown --dry-run", "cls": "sim-line--cmd", "delay": 50},
+  {"text": "[*] Loading Win32 Security Descriptor for C:\\ConfidentialShare...", "cls": "sim-line--info", "delay": 240},
+  {"text": "[!] Anomaly found: NT AUTHORITY\\Authenticated Users has Modify inheritance", "cls": "sim-line--warn", "delay": 320},
+  {"text": "[+] Snapshot saved -> .asllock_backup_20261201.dacl (checksum verified)", "cls": "sim-line--ok", "delay": 260},
+  {"text": "[✓] Canonical ACE ordering verified. Zero service account lockouts detected.", "cls": "sim-line--ok", "delay": 260}
 ]
                 </script>
             </div>
 
             <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Android SDK</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Scoped Storage API</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Offline Deduplication</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Privacy Engineering</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">PowerShell / Win32 API</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">NTFS ACLs</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">ANSI TUI</span>
             </div>
         </section>
     </main>
@@ -375,14 +526,14 @@
         <div class="subpage-footer-container">
             <div class="space-y-2">
                 <div class="font-display font-bold text-lg text-slate-200">
-                    UG<span class="text-soc-primary">-SOC</span> System Console
+                    UG<span class="text-soc-primary">-SOC</span> Console
                 </div>
                 <p class="text-xs text-slate-500 max-w-sm">
-                    Security operations, automation engineering, and systems research by Umang Gupta.
+                    UI/UX design, software engineering, workflow architecture, and security systems by Umang Gupta.
                 </p>
                 <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 mt-2">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Console Status: Online & Operational</span>
+                    <span>Console Status: Online &amp; Operational</span>
                 </div>
             </div>
 

@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UG-SOC | Field Notes & Technical Articles</title>
+    <title>UG-SOC | Design, Software, Systems &amp; Security Notes</title>
     <meta name="description"
-        content="Technical notes, security automation research, Windows internals, and tool engineering by Umang Gupta.">
+        content="Field notes and technical articles by Umang Gupta spanning UI/UX design systems, full-stack &amp; Android engineering, workflow automation, and security tooling.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,168 +65,211 @@
                 <span class="text-soc-primary">Blog</span>
             </nav>
             <div class="flex items-center gap-2 text-xs font-mono text-soc-primary uppercase tracking-wider">
-                <i class="fa-solid fa-terminal"></i>
-                <span>Field Notes & Security Engineering</span>
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Multidisciplinary Notes · Updated Dec 2026</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-100">
-                Security Notes & Insights
+                Design, Systems &amp; Engineering Notes
             </h1>
             <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Deep-dives into Windows security internals, terminal user interfaces, mobile forensic reverse
-                engineering, and zero-friction operational workflows.
+                Practical essays across UI/UX design systems, full-stack &amp; Android software development, workflow architecture, and security operations automation.
             </p>
 
             <!-- Search and Filter Bar -->
             <div class="pt-4 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div class="filter-pills-bar">
-                    <button class="filter-pill active" data-category="all">All Topics</button>
-                    <button class="filter-pill" data-category="windows">Windows</button>
-                    <button class="filter-pill" data-category="automation">Automation</button>
-                    <button class="filter-pill" data-category="forensics">Forensics</button>
-                    <button class="filter-pill" data-category="cli">CLI / TUI</button>
+                    <button class="filter-pill active" data-category="all">All Notes (8)</button>
+                    <button class="filter-pill" data-category="uiux">UI/UX Design</button>
+                    <button class="filter-pill" data-category="software">Software Dev</button>
+                    <button class="filter-pill" data-category="systems">Systems &amp; Workflows</button>
+                    <button class="filter-pill" data-category="security">Security &amp; SOC</button>
                 </div>
 
                 <div class="subpage-search-bar">
                     <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
-                    <input type="text" class="subpage-search-input" placeholder="Search articles or tags..."
+                    <input type="text" class="subpage-search-input" placeholder="Search articles, stacks, or topics..."
                         aria-label="Search articles">
                 </div>
             </div>
 
-            <div class="filter-count text-xs font-mono text-slate-500">Showing 6 of 6 articles</div>
+            <div class="filter-count text-xs font-mono text-slate-500">Showing 8 of 8 articles</div>
         </header>
 
         <!-- Articles Grid -->
         <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-reveal">
 
-            <!-- Article 1 -->
+            <!-- Article 1: UI/UX & Dual Theme -->
             <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="windows automation" data-search="ntfs acl icacls permissions active directory powershell audit"
+                data-category="uiux systems" data-search="ui ux design tokens dual theme light dark wcag contrast tailwind static css"
                 data-read-article="1">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-soc-primary bg-soc-primary/10 px-2 py-0.5 rounded-full border border-soc-primary/20">Windows Internals</span>
-                        <span class="text-slate-500">6 min read</span>
-                    </div>
-                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Automating Active Directory & NTFS ACL Audits with PowerShell
-                    </h2>
-                    <p class="text-sm text-slate-400 line-clamp-3">
-                        How fragile manual `icacls` commands lead to privilege escalation and inheritance leaks, and how to orchestrate automated least-privilege audits.
-                    </p>
-                </div>
-                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Feb 2026</span>
-                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-                </div>
-            </article>
-
-            <!-- Article 2 -->
-            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="cli automation" data-search="terminal tui incident response console c# python sniprun asllock"
-                data-read-article="2">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">CLI Architecture</span>
+                        <span class="text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">UI/UX &amp; Design Systems</span>
                         <span class="text-slate-500">5 min read</span>
                     </div>
                     <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Designing High-Speed Terminal User Interfaces (TUIs) for SecOps
+                        Designing Calm, Dual-Theme UI Systems Without Runtime Overhead
                     </h2>
                     <p class="text-sm text-slate-400 line-clamp-3">
-                        Why GUI latency slows down incident responders and how building keyboard-driven TUIs with transactional state prevents catastrophic operational errors.
+                        How semantic CSS variables, WCAG contrast tokens, early theme hydration, and replacing a 350 KB JIT script with static CSS create fast, calm interfaces.
                     </p>
                 </div>
                 <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Jan 2026</span>
+                    <span class="text-slate-500">Dec 2026</span>
                     <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
                 </div>
             </article>
 
-            <!-- Article 3 -->
+            <!-- Article 2: Cleanify Gesture UX & Android -->
             <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="forensics" data-search="android mobile apk frida ssl pinning reverse engineering dex bytecode"
-                data-read-article="3">
+                data-category="uiux software" data-search="cleanify android kotlin jetpack swipe gestures mobile ux deduplication scoped storage"
+                data-read-article="2">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">Reverse Engineering</span>
-                        <span class="text-slate-500">8 min read</span>
-                    </div>
-                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Reverse Engineering Android APKs: SSL Pinning, Dex Analysis & Frida
-                    </h2>
-                    <p class="text-sm text-slate-400 line-clamp-3">
-                        A systematic workflow for decompiling obfuscated APKs, defeating certificate pinning with runtime Frida hooks, and capturing live forensic telemetry.
-                    </p>
-                </div>
-                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Dec 2025</span>
-                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-                </div>
-            </article>
-
-            <!-- Article 4 -->
-            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="automation cli" data-search="thesecretjuice cli developer productivity cognitive load powershell modules"
-                data-read-article="4">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">Tool Engineering</span>
-                        <span class="text-slate-500">4 min read</span>
-                    </div>
-                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Zero-Friction CLI Engineering: Inside TheSecretJuice
-                    </h2>
-                    <p class="text-sm text-slate-400 line-clamp-3">
-                        How pipeline streaming, intelligent auto-completion, and command consolidation reduce terminal fatigue for security analysts.
-                    </p>
-                </div>
-                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Nov 2025</span>
-                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-                </div>
-            </article>
-
-            <!-- Article 5 -->
-            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="windows automation" data-search="ransomware syncmaster robocopy shadow copy vss backup disaster recovery"
-                data-read-article="5">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">Defense Strategies</span>
-                        <span class="text-slate-500">7 min read</span>
-                    </div>
-                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Ransomware Defense: Volume Shadow Copies & Robocopy Mirroring
-                    </h2>
-                    <p class="text-sm text-slate-400 line-clamp-3">
-                        Architecting SyncMaster: multithreaded delta replication, VSS snapshot integration, and preventing network partition timeouts.
-                    </p>
-                </div>
-                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Oct 2025</span>
-                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-                </div>
-            </article>
-
-            <!-- Article 6 -->
-            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
-                data-category="automation forensics" data-search="nmap xml parsing siem incident response automation network scanning python"
-                data-read-article="6">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between text-xs font-mono">
-                        <span class="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">SOC Automation</span>
+                        <span class="text-pink-400 bg-pink-500/10 px-2.5 py-0.5 rounded-full border border-pink-500/20">Mobile UI &amp; Dev</span>
                         <span class="text-slate-500">6 min read</span>
                     </div>
                     <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
-                        Modern SOC Automation: Nmap XML Stream Processing & SIEM Ingestion
+                        Swipe-to-Sort Ergonomics &amp; Offline Storage Safety in Cleanify
                     </h2>
                     <p class="text-sm text-slate-400 line-clamp-3">
-                        Building lightweight event streams from network scans. Transforming bulk port states into structured telemetry without alerting storms.
+                        Designing effortless one-handed triage gestures alongside zero-telemetry Scoped Storage deduplication in Kotlin &amp; Android Jetpack.
                     </p>
                 </div>
                 <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-500">Sep 2025</span>
+                    <span class="text-slate-500">Nov 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 3: Full-Stack Software Dev (trackify) -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="software uiux" data-search="trackify nextjs typescript react dashboard state management schema wellness app"
+                data-read-article="3">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">Software Engineering</span>
+                        <span class="text-slate-500">5 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        Unified State &amp; Component Clarity in trackify (Next.js &amp; TypeScript)
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        Consolidating scattered hydration, sleep, mood, and nutrition logs into strongly typed schemas and scannable React components.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Nov 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 4: Workflow Design (SyncMaster & TheSecretJuice) -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="systems software" data-search="workflow designer syncmaster thesecretjuice robocopy cli cognitive load automation"
+                data-read-article="4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">Workflow Architecture</span>
+                        <span class="text-slate-500">6 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        Zero-Friction Workflow Design: Turning Raw CLIs into Guided Systems
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        Lessons from SyncMaster and TheSecretJuice on eliminating flag memorization, wrapping destructive utilities safely, and saving hours per week.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Oct 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 5: Systems & Security (asllock) -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="systems security" data-search="windows ntfs acl icacls asllock permissions active directory powershell audit"
+                data-read-article="5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-soc-primary bg-soc-primary/10 px-2.5 py-0.5 rounded-full border border-soc-primary/20">Systems &amp; Windows</span>
+                        <span class="text-slate-500">6 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        State-Safe NTFS ACL &amp; Directory Auditing with PowerShell
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        Why manual icacls commands break inheritance and cause lockouts, and how transactional pre-flight snapshots make permission governance safe.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Oct 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 6: TUI & CLI Software Architecture -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="software systems" data-search="terminal tui console tui c# python go sniprun asllock keyboard architecture"
+                data-read-article="6">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">CLI / TUI Craft</span>
+                        <span class="text-slate-500">5 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        Designing Responsive Terminal User Interfaces (TUIs) Without Flicker
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        Decoupling worker I/O threads, differential ANSI rendering, and two-key safety guardrails for keyboard-first power tools.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Sep 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 7: Mobile Forensics & Security -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="security" data-search="android mobile apk frida ssl pinning reverse engineering dex bytecode security"
+                data-read-article="7">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/20">AppSec &amp; Forensics</span>
+                        <span class="text-slate-500">8 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        Auditing Android APKs: SSL Pinning, Integrity &amp; Frida Runtime Hooks
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        A defensive assessment workflow for inspecting certificate validation, client-side trust boundaries, and obfuscated bytecode paths.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Aug 2026</span>
+                    <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </article>
+
+            <!-- Article 8: SOC Automation -->
+            <article class="blog-post-card blog-card glass-panel p-6 rounded-2xl flex flex-col justify-between hover-lift cursor-pointer"
+                data-category="security systems" data-search="nmap xml parsing wireshark siem incident response soc automation telemetry"
+                data-read-article="8">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/20">SOC Automation</span>
+                        <span class="text-slate-500">6 min read</span>
+                    </div>
+                    <h2 class="font-bold text-lg text-slate-200 group-hover:text-soc-primary transition-colors">
+                        SOC Automation: Diffing Nmap Telemetry to Eliminate Alert Fatigue
+                    </h2>
+                    <p class="text-sm text-slate-400 line-clamp-3">
+                        Transforming noisy subnet scan dumps into signal-only baseline diffs before forwarding events into SOC monitoring pipelines.
+                    </p>
+                </div>
+                <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-500">Jul 2026</span>
                     <span class="text-soc-primary font-bold hover:underline inline-flex items-center gap-1">Read Note <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
                 </div>
             </article>
@@ -236,141 +279,218 @@
 
     <!-- Hidden Article Data Sources for Modal Reader -->
     <div id="article-data-1" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-soc-primary uppercase tracking-wider">Windows Internals · 6 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Automating Active Directory & NTFS ACL Audits with PowerShell</h1>
-                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Security Automation Engineer</p>
+                <span class="text-xs font-mono text-purple-400 uppercase tracking-wider">UI/UX &amp; Design Systems · 5 min read · Dec 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Designing Calm, Dual-Theme UI Systems Without Runtime Overhead</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · UI/UX &amp; Systems Architect</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>When assessing enterprise Windows estates, file server permission drift remains one of the top vectors for internal privilege escalation. Administrators frequently run ad-hoc <code class="text-soc-primary font-mono bg-slate-900 px-1 py-0.5 rounded">icacls</code> commands to quickly unblock users, inadvertently breaking security inheritance or granting <code class="text-soc-primary font-mono bg-slate-900 px-1 py-0.5 rounded">NT AUTHORITY\Authenticated Users</code> write access to privileged scripts.</p>
-                
-                <h3 class="text-lg font-bold text-slate-100">The Problem with Native icacls</h3>
-                <p>Native tools lack transactional consistency. If an <code class="font-mono">icacls /grant</code> operation fails halfway through traversing a deep directory hierarchy due to a locked file, the folder structure is left in an inconsistent hybrid state with no rollback mechanism.</p>
+                <p>Many technical portfolios either lock users into dark-only surfaces or suffer harsh contrast failures when toggled to light mode—invisible light gray headings on white backgrounds, layout flash before hydration, and sluggish runtime CSS compilers delaying first paint.</p>
 
-                <h3 class="text-lg font-bold text-slate-100">Engineering the Automated Solution</h3>
-                <p>To eliminate manual risk, we built a PowerShell audit pipeline leveraging .NET's <code class="font-mono">System.Security.AccessControl</code> API directly. This provides:</p>
+                <h3 class="text-lg font-bold text-slate-100">Core Architectural Principles</h3>
                 <ul class="list-disc pl-5 space-y-2 text-slate-400">
-                    <li>Pre-flight validation to simulate DACL changes without modifying NTFS metadata.</li>
-                    <li>Automatic detection of canonical ordering violations (e.g., Deny ACEs placed after Allow ACEs).</li>
-                    <li>Transactional snapshotting of existing Access Control Entries prior to any write execution.</li>
+                    <li><strong>Semantic Token Pairs:</strong> Define explicit surface, heading, body, and muted contrast tokens under both <code class="font-mono">:root</code> (Light) and <code class="font-mono">[data-theme="dark"]</code> so cards remain WCAG AA/AAA legible in every viewport.</li>
+                    <li><strong>Zero-Flash Theme Hydration:</strong> Resolve saved <code class="font-mono">localStorage</code> theme synchronously inside a tiny head script before first paint rather than waiting for deferred scripts.</li>
+                    <li><strong>Static Build Over Runtime JIT:</strong> Precompiling utility classes strips ~350 KB of browser JS execution from the critical path, dropping CSS payload to ~37 KB cached cleanly via Service Worker.</li>
                 </ul>
 
                 <div class="code-block-wrapper">
                     <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-emerald-400"><code># Enumerate non-inherited, dangerous write permissions
-Get-ChildItem -Path "C:\CorporateShares" -Directory -Recurse | ForEach-Object {
-    $acl = Get-Acl $_.FullName
-    $dangerousAces = $acl.Access | Where-Object {
-        $_.IsInherited -eq $false -and
-        ($_.FileSystemRights -match "FullControl|Modify|Write") -and
-        $_.IdentityReference -match "Users|Everyone|Domain Users"
-    }
-    if ($dangerousAces) {
-        [PSCustomObject]@{
-            Path = $_.FullName
-            Identities = ($dangerousAces.IdentityReference -join ", ")
-            Rights = ($dangerousAces.FileSystemRights -join ", ")
-        }
-    }
-} | Export-Csv -Path "ACL_Anomaly_Audit.csv" -NoTypeInformation</code></pre>
+                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-purple-300"><code>:root {
+  --bg-base: #ffffff;
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --border-color: #d7dfea;
+}
+[data-theme="dark"] {
+  --bg-base: #0f172a;
+  --text-heading: #f8fafc;
+  --text-body: #cbd5e1;
+  --border-color: #273549;
+}</code></pre>
                 </div>
 
-                <h3 class="text-lg font-bold text-slate-100">Key Security Takeaway</h3>
-                <p>Never rely on visual folder properties in File Explorer. Scripted policy enforcement using continuous DACL hashing ensures that unauthorized permission creep is caught immediately during regular compliance sweeps.</p>
+                <h3 class="text-lg font-bold text-slate-100">Key Takeaway</h3>
+                <p>Calm interfaces respect attention and hardware alike: pair generous hero whitespace with crisp semantic tokens and zero runtime bloat.</p>
             </div>
         </div>
     </div>
 
     <div id="article-data-2" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">CLI Architecture · 5 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Designing High-Speed Terminal User Interfaces (TUIs) for SecOps</h1>
-                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Tool Engineering Lead</p>
+                <span class="text-xs font-mono text-pink-400 uppercase tracking-wider">Mobile UI &amp; Development · 6 min read · Nov 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Swipe-to-Sort Ergonomics &amp; Offline Storage Safety in Cleanify</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Mobile &amp; UX Engineer</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>In high-pressure security operations, web dashboards frequently introduce unwanted friction: authentication timeouts, bulky page reloads, and mouse navigation that pulls hands away from the keyboard. When seconds count during containment, the terminal remains the analyst's ultimate weapon.</p>
+                <p>Organizing thousands of redundant photos and screenshots on mobile usually means squinting at tiny grid checkboxes. Worse, most third-party cleaner apps upload file indexes or bundle aggressive ad trackers.</p>
 
-                <h3 class="text-lg font-bold text-slate-100">Why Most TUIs Fail</h3>
-                <p>Many terminal utilities suffer from redraw flicker, lack of keyboard shortcuts, and monolithic architectures where one slow network request freezes the entire interface. In developing tools like <strong>asllock</strong> and <strong>SnipRun</strong>, we applied strict real-time engineering rules:</p>
+                <h3 class="text-lg font-bold text-slate-100">Human-Centered Interaction Flow</h3>
+                <p>In <strong>Cleanify</strong>, we replaced nested multi-select toolbars with a full-bleed swipe-to-sort triage deck tailored for one-handed thumb reach:</p>
                 <ul class="list-disc pl-5 space-y-2 text-slate-400">
-                    <li><strong>Decoupled Worker Threads:</strong> Background I/O (network probes, disk traversal) executes in worker runspaces, passing results to the UI thread via non-blocking queues.</li>
-                    <li><strong>ANSI Virtual Terminal Processing:</strong> Direct ANSI escape codes avoid full console clears, updating only changed character cells for a true 60 FPS terminal experience.</li>
-                    <li><strong>Safety Guardrails:</strong> Destructive operations (process termination, ACL wiping) require explicit two-key confirmation combinations with timeout fallbacks.</li>
+                    <li><strong>Immediate Visual Affordance:</strong> Subtle threshold spring curves and directional color hints confirm keep vs. archive actions before commit.</li>
+                    <li><strong>Undoable Review Staging:</strong> Deleted candidates land in a reversible staging queue showing exact megabytes saved before permanent deletion.</li>
+                    <li><strong>Zero-Telemetry Local Hashing:</strong> Perceptual similarity detection runs 100% on-device under modern Android Scoped Storage without network permissions.</li>
                 </ul>
+
+                <h3 class="text-lg font-bold text-slate-100">Key Takeaway</h3>
+                <p>Great mobile UX feels effortless when destructive steps are buffered by clear feedback, natural gestures, and strict privacy boundaries.</p>
             </div>
         </div>
     </div>
 
     <div id="article-data-3" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-purple-400 uppercase tracking-wider">Reverse Engineering · 8 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Reverse Engineering Android APKs: SSL Pinning, Dex Analysis & Frida</h1>
-                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Mobile Security Researcher</p>
+                <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Software Engineering · 5 min read · Nov 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Unified State &amp; Component Clarity in trackify (Next.js &amp; TypeScript)</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Full-Stack Developer</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>Mobile security assessments present unique hurdles compared to standard web auditing. Modern Android applications encapsulate business logic inside Dalvik bytecode, obfuscated with ProGuard/R8, and enforce strict certificate pinning via OkHttp and Network Security Config.</p>
+                <p>Personal tracking tools often fail not because of missing features, but because logging hydration in one app, sleep in another, and mood notes in a spreadsheet destroys habit momentum.</p>
 
-                <h3 class="text-lg font-bold text-slate-100">Bypassing Certificate Pinning at Runtime</h3>
-                <p>Rather than recompiling the APK with patched XML (which breaks integrity checks like Play Integrity / SafetyNet), runtime instrumentation with <strong>Frida</strong> intercepts the native SSL handshake in memory:</p>
+                <h3 class="text-lg font-bold text-slate-100">Schema-First UI Architecture</h3>
+                <p>With <strong>trackify</strong>, designing a unified TypeScript domain model enabled reusable dashboard cards where every metric renders consistently across timelines:</p>
 
                 <div class="code-block-wrapper">
                     <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-purple-400"><code>// Frida Hook for TrustManagerImpl
-Java.perform(function() {
-    var TrustManagerImpl = Java.use('com.android.org.conscrypt.TrustManagerImpl');
-    var ArrayList = Java.use("java.util.ArrayList");
+                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-sky-300"><code>export type DailyMetricKind = 'hydration' | 'sleep' | 'mood' | 'nutrition';
 
-    TrustManagerImpl.verifyChain.implementation = function(untrustedChain, trustAnchorChain, host, clientAuth, ocspData, tlsSctData) {
-        console.log("[+] Intercepting SSL verification for host: " + host);
-        return untrustedChain; // Bypass and return raw certificate chain
-    };
-});</code></pre>
+export interface WellnessEntry {
+  id: string;
+  kind: DailyMetricKind;
+  value: number;
+  unit: string;
+  recordedAt: string; // ISO timestamp
+}</code></pre>
                 </div>
+
+                <h3 class="text-lg font-bold text-slate-100">Key Takeaway</h3>
+                <p>Clean software engineering starts with coherent data models—once domain types are consistent, dashboards stay uncluttered and extensible.</p>
             </div>
         </div>
     </div>
 
     <div id="article-data-4" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Tool Engineering · 4 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Zero-Friction CLI Engineering: Inside TheSecretJuice</h1>
-                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Systems Developer</p>
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Workflow Architecture · 6 min read · Oct 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Zero-Friction Workflow Design: Turning Raw CLIs into Guided Systems</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Systems &amp; Workflow Architect</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>Every keystroke in the terminal has cognitive cost. When managing dozens of incident response tasks, having to look up obscure syntax flags for five different binaries creates mental context switching that impedes momentum.</p>
-                <p><strong>TheSecretJuice</strong> was conceived around the principle of <em>Predictive Terminal Ergonomics</em>. By combining smart parameter defaults, contextual autocomplete, and structured JSON output streaming, everyday operations run effortlessly.</p>
+                <p>Every obscure command flag or manual copy-paste step imposes cognitive friction. Powerful tools like Windows <code class="font-mono">Robocopy</code> are battle-tested, yet a single misplaced flag (<code class="font-mono">/MIR</code> vs <code class="font-mono">/E</code>) can wipe a destination directory.</p>
+
+                <h3 class="text-lg font-bold text-slate-100">The Workflow Wrapper Pattern</h3>
+                <ul class="list-disc pl-5 space-y-2 text-slate-400">
+                    <li><strong>Safe Defaults First:</strong> In <strong>SyncMaster</strong>, mirror operations validate target paths, preserve permissions cleanly, and stream structured logs rather than cryptic exit codes.</li>
+                    <li><strong>Consolidated Verbs:</strong> In <strong>TheSecretJuice</strong>, 20+ fragmented terminal commands collapse into discoverable pipeline modules with predictable autocomplete.</li>
+                    <li><strong>Zero-Surprise Execution:</strong> Built-in dry-run previews turn high-stakes automation from guesswork into repeatable routine.</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-slate-100">Key Takeaway</h3>
+                <p>Good workflow design respects human attention: automate the boilerplate, surface the invariants, and make the safe path the fastest path.</p>
             </div>
         </div>
     </div>
 
     <div id="article-data-5" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-rose-400 uppercase tracking-wider">Defense Strategies · 7 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Ransomware Defense: Volume Shadow Copies & Robocopy Mirroring</h1>
-                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Security Architect</p>
+                <span class="text-xs font-mono text-soc-primary uppercase tracking-wider">Systems &amp; Windows · 6 min read · Oct 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">State-Safe NTFS ACL &amp; Directory Auditing with PowerShell</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Systems &amp; Security Engineer</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>Modern ransomware threat actors prioritize deleting Volume Shadow Copies (<code class="font-mono">vssadmin delete shadows /all /quiet</code>) before encrypting files. Resilient business continuity requires disconnected, immutably staged mirror points.</p>
-                <p>With <strong>SyncMaster</strong>, we combined Windows native Robocopy delta engines with decoupled write targets, multi-threaded retry logic, and zero-dependency execution.</p>
+                <p>Ad-hoc <code class="font-mono">icacls</code> fixes frequently break inheritance or leave broad write access exposed to non-admin accounts. Worse, failing midway on a locked handle leaves a directory tree in a mixed permission state.</p>
+
+                <h3 class="text-lg font-bold text-slate-100">Transactional Pre-Flight Auditing</h3>
+                <p>Building <strong>asllock</strong> directly on .NET's <code class="font-mono">System.Security.AccessControl</code> enables dry-run DACL diffing and snapshot backups prior to write execution:</p>
+
+                <div class="code-block-wrapper">
+                    <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-emerald-400"><code>Get-ChildItem -Path "C:\CorporateShares" -Directory -Recurse | ForEach-Object {
+    $acl = Get-Acl $_.FullName
+    $risky = $acl.Access | Where-Object {
+        $_.IsInherited -eq $false -and
+        ($_.FileSystemRights -match "FullControl|Modify|Write") -and
+        $_.IdentityReference -match "Users|Everyone|Domain Users"
+    }
+    if ($risky) { [PSCustomObject]@{ Path = $_.FullName; Rights = ($risky.FileSystemRights -join ", ") } }
+}</code></pre>
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-100">Key Takeaway</h3>
+                <p>Never edit access control lists blindly—automate pre-commit snapshots and verify canonical ACE ordering on every run.</p>
             </div>
         </div>
     </div>
 
     <div id="article-data-6" class="hidden">
-        <div class="space-y-6 text-slate-300">
+        <div class="space-y-5 text-slate-300">
             <div class="border-b border-slate-700/60 pb-4">
-                <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">SOC Automation · 6 min read</span>
-                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Modern SOC Automation: Nmap XML Stream Processing & SIEM Ingestion</h1>
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">CLI / TUI Craft · 5 min read · Sep 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Designing Responsive Terminal User Interfaces (TUIs) Without Flicker</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Software &amp; CLI Engineer</p>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+                <p>During incident response or rapid developer tasks, web dashboards introduce unnecessary tab switching and latency. A responsive keyboard-driven TUI outperforms mouse workflows—if built without flicker or UI freezes.</p>
+
+                <h3 class="text-lg font-bold text-slate-100">Three Rules for High-Speed TUIs</h3>
+                <ul class="list-disc pl-5 space-y-2 text-slate-400">
+                    <li><strong>Decoupled Worker Threads:</strong> Disk scans and network probes run asynchronously while UI input remains instant.</li>
+                    <li><strong>Differential ANSI Updates:</strong> Mutate only updated lines via virtual terminal escape sequences rather than wiping the whole buffer.</li>
+                    <li><strong>Explicit Safety Confirmations:</strong> Require deliberate two-key actions before mutating system files or permissions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="article-data-7" class="hidden">
+        <div class="space-y-5 text-slate-300">
+            <div class="border-b border-slate-700/60 pb-4">
+                <span class="text-xs font-mono text-rose-400 uppercase tracking-wider">AppSec &amp; Forensics · 8 min read · Aug 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">Auditing Android APKs: SSL Pinning, Integrity &amp; Frida Runtime Hooks</h1>
+                <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · Security Researcher</p>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+                <p>Modern mobile security audits inspect how applications enforce transport trust and client integrity checks in memory. Re-signing tampered APKs often triggers integrity checks, whereas runtime Frida instrumentation observes live certificate verification directly.</p>
+
+                <div class="code-block-wrapper">
+                    <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                    <pre class="code-block text-xs font-mono p-4 rounded-xl bg-slate-950 overflow-x-auto text-purple-300"><code>Java.perform(function() {
+  var TrustManagerImpl = Java.use('com.android.org.conscrypt.TrustManagerImpl');
+  TrustManagerImpl.verifyChain.implementation = function(untrustedChain) {
+    console.log('[+] Inspected SSL verifyChain call');
+    return untrustedChain;
+  };
+});</code></pre>
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-100">Defensive Lesson</h3>
+                <p>Never trust client-only validation alone for licensing or sensitive API enforcement—pair transport pinning with server-side verification and anomaly monitoring.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="article-data-8" class="hidden">
+        <div class="space-y-5 text-slate-300">
+            <div class="border-b border-slate-700/60 pb-4">
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">SOC Automation · 6 min read · Jul 2026</span>
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-100 mt-2">SOC Automation: Diffing Nmap Telemetry to Eliminate Alert Fatigue</h1>
                 <p class="text-xs font-mono text-slate-400 mt-2">Author: Umang Gupta · SOC Specialist</p>
             </div>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed">
-                <p>Running high-volume Nmap sweeps across subnets is trivial; handling the deluge of output without causing alert fatigue in the SIEM is where automation makes or breaks a security team.</p>
-                <p>By streaming XML output in real time and comparing state diffs against known network baselines, analysts are alerted only when novel service signatures or unexpected listening ports materialize.</p>
+                <p>Forwarding raw, repeated subnet scan results straight into a SIEM creates noisy dashboards that obscure real changes. By parsing Nmap XML state into normalized baselines and emitting only delta events, analysts see newly exposed ports or drift immediately.</p>
+
+                <h3 class="text-lg font-bold text-slate-100">Pipeline Benefits</h3>
+                <ul class="list-disc pl-5 space-y-2 text-slate-400">
+                    <li>Up to 90% noise reduction during scheduled perimeter sweeps.</li>
+                    <li>Immediate structured JSON alerts when an unauthorized service binds on monitored hosts.</li>
+                    <li>Clear historical state timeline pairing cleanly with packet captures (Wireshark) during triage.</li>
+                </ul>
             </div>
         </div>
     </div>
@@ -397,14 +517,14 @@ Java.perform(function() {
         <div class="subpage-footer-container">
             <div class="space-y-2">
                 <div class="font-display font-bold text-lg text-slate-200">
-                    UG<span class="text-soc-primary">-SOC</span> System Console
+                    UG<span class="text-soc-primary">-SOC</span> Console
                 </div>
                 <p class="text-xs text-slate-500 max-w-sm">
-                    Security operations, automation engineering, and systems research by Umang Gupta.
+                    UI/UX design, software engineering, workflow architecture, and security systems by Umang Gupta.
                 </p>
                 <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 mt-2">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Console Status: Online & Operational</span>
+                    <span>Console Status: Online &amp; Operational</span>
                 </div>
             </div>
 

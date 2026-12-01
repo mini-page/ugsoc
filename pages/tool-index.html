@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UG-SOC | Tool Index & Command Reference</title>
+    <title>UG-SOC | Tool &amp; Project Index</title>
     <meta name="description"
-        content="Comprehensive command reference, installation instructions, and CLI syntax for Umang Gupta's security and automation tooling suite.">
+        content="Complete technical directory of Umang Gupta's UI/UX platforms, full-stack &amp; mobile apps, workflow engines, and security CLI tools with setup references.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,42 +65,198 @@
                 <span class="text-soc-primary">Tool Index</span>
             </nav>
             <div class="flex items-center gap-2 text-xs font-mono text-soc-primary uppercase tracking-wider">
-                <i class="fa-solid fa-terminal"></i>
-                <span>Command Reference & Documentation</span>
+                <i class="fa-solid fa-toolbox"></i>
+                <span>Apps, UIs, Workflows &amp; CLI Directory · Updated Dec 2026</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-100">
-                Tool Index
+                Systems &amp; Tool Index
             </h1>
             <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Standardized installation commands, CLI syntax, and quick-start reference for the entire suite of security automation utilities and systems tools.
+                Unified command reference, live deployment links, and setup instructions across UI/UX web properties, mobile apps, workflow engines, and security tools.
             </p>
 
             <!-- Search and Filter Bar -->
             <div class="pt-4 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div class="filter-pills-bar">
-                    <button class="filter-pill active" data-category="all">All Tools (9)</button>
-                    <button class="filter-pill" data-category="security">Security</button>
-                    <button class="filter-pill" data-category="system">System / Windows</button>
-                    <button class="filter-pill" data-category="automation">Automation</button>
-                    <button class="filter-pill" data-category="mobile-web">Mobile & Web</button>
+                    <button class="filter-pill active" data-category="all">All Builds (11)</button>
+                    <button class="filter-pill" data-category="uiux">UI/UX &amp; Web</button>
+                    <button class="filter-pill" data-category="software">Software &amp; Mobile</button>
+                    <button class="filter-pill" data-category="systems">Systems &amp; Workflows</button>
+                    <button class="filter-pill" data-category="security">Security &amp; SOC</button>
                 </div>
 
                 <div class="subpage-search-bar">
                     <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
-                    <input type="text" class="subpage-search-input" placeholder="Search tool, command, or keyword..."
+                    <input type="text" class="subpage-search-input" placeholder="Search tool, stack, or command..."
                         aria-label="Search tools">
                 </div>
             </div>
 
-            <div class="filter-count text-xs font-mono text-slate-500">Showing 9 of 9 tools</div>
+            <div class="filter-count text-xs font-mono text-slate-500">Showing 11 of 11 entries</div>
         </header>
 
         <!-- Tools Grid -->
         <section class="grid md:grid-cols-2 gap-6 scroll-reveal">
 
-            <!-- Tool 1: asllock -->
+            <!-- Tool 1: Cleanify -->
             <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="security system" data-search="asllock access control ntfs acl permissions icacls windows tui">
+                data-category="uiux software systems" data-search="cleanify android kotlin jetpack swipe gesture media cleanup privacy scoped storage">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">UI/UX &amp; Android</span>
+                        <div class="flex items-center gap-3 text-xs font-mono">
+                            <a href="https://home-cleanify.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-soc-primary hover:underline">Live</a>
+                            <a href="https://github.com/mini-page/Cleanify" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+                                GitHub <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">Cleanify</h2>
+                    <p class="text-sm text-slate-400">
+                        Zero-telemetry Android media management app pairing an intuitive swipe-to-sort UX with offline duplicate/similar photo detection.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">CLONE &amp; BUILD</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/Cleanify.git</code></pre>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>./gradlew assembleRelease</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 2: UG-SOC Platform -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="uiux systems software" data-search="ugsoc design system tailwind pwa pdfjs role resume switcher portfolio">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">Design System &amp; PWA</span>
+                        <div class="flex items-center gap-3 text-xs font-mono">
+                            <a href="https://ugsoc.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-soc-primary hover:underline">Live</a>
+                            <a href="https://github.com/mini-page/ugsoc" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+                                GitHub <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">UG-SOC Platform</h2>
+                    <p class="text-sm text-slate-400">
+                        Offline-first web system with dual-theme contrast tokens, Ctrl+K command palette, dynamic PDF.js viewer, and role-tailored ATS resume engine.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">SOURCE &amp; LIVE URL</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/ugsoc.git</code></pre>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn" data-copy="https://ugsoc.vercel.app/"><i class="fa-regular fa-copy"></i> Copy Link</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>https://ugsoc.vercel.app/</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 3: Trackify -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="uiux software" data-search="trackify nextjs typescript react wellness hydration sleep mood dashboard">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">Full-Stack Web / UX</span>
+                        <a href="https://github.com/mini-page/trackify" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
+                            GitHub <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">trackify</h2>
+                    <p class="text-sm text-slate-400">
+                        Unified daily wellness tracker built in Next.js, React, and TypeScript aggregating hydration, sleep, mood, and nutrition logs in one dashboard.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">SETUP &amp; DEV SERVER</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/trackify.git</code></pre>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>npm install && npm run dev</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 4: TheSecretJuice -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="systems security software" data-search="thesecretjuice powershell module cli workflow automation secops triage">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-soc-primary bg-soc-primary/10 px-2.5 py-0.5 rounded-full border border-soc-primary/20">Workflows &amp; SecOps</span>
+                        <div class="flex items-center gap-3 text-xs font-mono">
+                            <a href="https://the-secret-juice.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-soc-primary hover:underline">Live</a>
+                            <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+                                GitHub <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">TheSecretJuice</h2>
+                    <p class="text-sm text-slate-400">
+                        Modular PowerShell orchestration suite extending everyday terminal tools to compress multi-step system &amp; security workflows.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">INSTALLATION &amp; SYNTAX</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/TheSecretJuice.git</code></pre>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>Import-Module .\TheSecretJuice; juice scan -Target 192.168.1.0/24</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 5: SyncMaster -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="systems software uiux" data-search="syncmaster robocopy guided ui backup workflow mirror shadow copy scheduling">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">Systems &amp; Workflow UI</span>
+                        <a href="https://github.com/mini-page/SyncMaster" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
+                            GitHub <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">SyncMaster</h2>
+                    <p class="text-sm text-slate-400">
+                        Guided Robocopy workflow UI with automated scheduling, Volume Shadow Copy support, and repeatable backup verification logs.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">INSTALLATION &amp; USAGE</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/SyncMaster.git</code></pre>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>.\SyncMaster.bat /Source "D:\Data" /Dest "E:\Backup" /Threads 8</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 6: asllock -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="security systems" data-search="asllock access control ntfs acl permissions icacls windows tui">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono text-pink-400 bg-pink-500/10 px-2.5 py-0.5 rounded-full border border-pink-500/20">Security / TUI</span>
@@ -111,21 +267,15 @@
                     </div>
                     <h2 class="text-xl font-display font-bold text-slate-100">asllock</h2>
                     <p class="text-sm text-slate-400">
-                        High-speed Terminal User Interface for auditing, locking, and safely updating Windows NTFS Discretionary Access Control Lists (DACLs) with transactional safety.
+                        Terminal User Interface over Windows NTFS ACLs enabling transactional pre-flight diffing and safe one-key folder lockdown presets.
                     </p>
                 </div>
 
                 <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
+                    <div class="text-[11px] font-mono text-slate-400">INSTALLATION &amp; USAGE</div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
                         <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/asllock.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
                     </div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
@@ -134,250 +284,58 @@
                 </div>
             </div>
 
-            <!-- Tool 2: TheSecretJuice -->
+            <!-- Tool 7: SnipRun -->
             <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="security automation" data-search="thesecretjuice powershell module cli secops incident response triage automation">
+                data-category="systems software" data-search="sniprun go cli alias workflow runner shell productivity">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-soc-primary bg-soc-primary/10 px-2.5 py-0.5 rounded-full border border-soc-primary/20">SecOps CLI</span>
-                        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"
+                        <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/20">CLI Workflow / Go</span>
+                        <a href="https://github.com/mini-page/sniprun" target="_blank" rel="noopener noreferrer"
                             class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
                             GitHub <i class="fa-brands fa-github"></i>
                         </a>
                     </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">TheSecretJuice</h2>
+                    <h2 class="text-xl font-display font-bold text-slate-100">sniprun</h2>
                     <p class="text-sm text-slate-400">
-                        Modular PowerShell orchestration suite unifying reconnaissance, hash calculation, network probing, and incident response commands with structured streaming.
+                        Fast Go utility mapping lengthy shell commands into safe, reusable short aliases to reduce typing mistakes and terminal fatigue.
                     </p>
                 </div>
 
                 <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
+                    <div class="text-[11px] font-mono text-slate-400">INSTALLATION &amp; USAGE</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/sniprun.git</code></pre>
                     </div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/TheSecretJuice.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>Import-Module .\TheSecretJuice; juice scan -Target 192.168.1.0/24</code></pre>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>sniprun run daily-audit</code></pre>
                     </div>
                 </div>
             </div>
 
-            <!-- Tool 3: Cleanify -->
+            <!-- Tool 8: Cyber-path -->
             <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="mobile-web system" data-search="cleanify android storage duplicate photos cache cleanup privacy scoped storage">
+                data-category="security uiux" data-search="cyberpath cybersecurity learning roadmap typescript structured ui">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">Android / Privacy</span>
-                        <a href="https://github.com/mini-page/Cleanify" target="_blank" rel="noopener noreferrer"
+                        <span class="text-xs font-mono text-teal-400 bg-teal-500/10 px-2.5 py-0.5 rounded-full border border-teal-500/20">Security EdTech UX</span>
+                        <a href="https://github.com/mini-page/Cyber-path" target="_blank" rel="noopener noreferrer"
                             class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
                             GitHub <i class="fa-brands fa-github"></i>
                         </a>
                     </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">Cleanify</h2>
+                    <h2 class="text-xl font-display font-bold text-slate-100">Cyber-path</h2>
                     <p class="text-sm text-slate-400">
-                        Zero-telemetry Android cleanup utility for reclaiming storage, identifying perceptual duplicate photos, and wiping application cache without external analytics.
+                        Structured cybersecurity curriculum and milestone guide turning scattered beginner topics into a clean step-by-step learning experience.
                     </p>
                 </div>
 
                 <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>SOURCE / APK</span>
-                    </div>
+                    <div class="text-[11px] font-mono text-slate-400">INSTALLATION &amp; LAUNCH</div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/Cleanify.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>BUILD COMMAND</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>./gradlew assembleRelease</code></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tool 4: SyncMaster -->
-            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="system automation" data-search="syncmaster robocopy backup mirror shadow copy disaster recovery replication">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">System / Backup</span>
-                        <a href="https://github.com/mini-page/SyncMaster" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">SyncMaster</h2>
-                    <p class="text-sm text-slate-400">
-                        Windows Robocopy GUI and automated scheduling orchestrator with multi-threading, exponential retry backoff, and volume shadow copy snapshots.
-                    </p>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/SyncMaster.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>.\SyncMaster.bat /Source "D:\Data" /Dest "E:\Backup" /Threads 8</code></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tool 5: SnipRun -->
-            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="automation system" data-search="sniprun snippet runner code execution terminal rapid prototyping">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/20">Developer Tool</span>
-                        <a href="https://github.com/mini-page/SnipRun" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">SnipRun</h2>
-                    <p class="text-sm text-slate-400">
-                        Rapid snippet execution engine for running isolated code chunks in ephemeral subshells with automatic cleanup and execution metrics.
-                    </p>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/SnipRun.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>sniprun --lang py --code "import os; print(os.name)"</code></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tool 6: Trackify -->
-            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="automation system" data-search="trackify analytics telemetry monitoring activity tracker cli">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">Telemetry / Monitor</span>
-                        <a href="https://github.com/mini-page/Trackify" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">Trackify</h2>
-                    <p class="text-sm text-slate-400">
-                        Real-time system telemetry and command execution logger designed to measure operational latency and detect abnormal process lifespans.
-                    </p>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/Trackify.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>trackify watch --process "powershell.exe" --interval 500ms</code></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tool 7: SejdaCrack -->
-            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="security system" data-search="sejdacrack document pdf utility electron patch desktop engine">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/20">Reverse Engineering</span>
-                        <a href="https://github.com/mini-page/SejdaCrack" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">SejdaCrack</h2>
-                    <p class="text-sm text-slate-400">
-                        Desktop document utility and research engine investigating client-side license verification routines and Electron runtime patching boundaries.
-                    </p>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/SejdaCrack.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>USAGE SYNTAX</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>python patch_engine.py --inspect --target "Sejda Desktop"</code></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tool 8: CyberPath -->
-            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="security mobile-web" data-search="cyberpath interactive learning cybersecurity training roadmap simulator">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-teal-400 bg-teal-500/10 px-2.5 py-0.5 rounded-full border border-teal-500/20">Security Simulator</span>
-                        <a href="https://github.com/mini-page/CyberPath" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">CyberPath</h2>
-                    <p class="text-sm text-slate-400">
-                        Interactive cybersecurity learning and scenario simulation platform guiding users through structured ethical hacking and defense methodologies.
-                    </p>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
-                    </div>
-                    <div class="code-block-wrapper">
-                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
-                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/CyberPath.git</code></pre>
-                    </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>LAUNCH</span>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/Cyber-path.git</code></pre>
                     </div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
@@ -386,38 +344,92 @@
                 </div>
             </div>
 
-            <!-- Tool 9: SkFitness -->
+            <!-- Tool 9: SejdaCrack / Integrity Research -->
             <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
-                data-category="mobile-web" data-search="skfitness health web application fitness tracking portal responsive">
+                data-category="security software" data-search="sejdacrack python desktop pdf research integrity security analysis">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono text-orange-400 bg-orange-500/10 px-2.5 py-0.5 rounded-full border border-orange-500/20">Web Application</span>
-                        <a href="https://github.com/mini-page/skfitness" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
-                            GitHub <i class="fa-brands fa-github"></i>
-                        </a>
+                        <span class="text-xs font-mono text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/20">AppSec Research</span>
+                        <div class="flex items-center gap-3 text-xs font-mono">
+                            <a href="https://mini-page.github.io/SejdaCrack/" target="_blank" rel="noopener noreferrer" class="text-soc-primary hover:underline">Website</a>
+                            <a href="https://github.com/mini-page/SejdaCrack" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+                                GitHub <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <h2 class="text-xl font-display font-bold text-slate-100">SkFitness</h2>
+                    <h2 class="text-xl font-display font-bold text-slate-100">SejdaCrack</h2>
                     <p class="text-sm text-slate-400">
-                        Modern responsive fitness and workout tracking web portal built with dynamic client-side state and optimized asset delivery.
+                        Cross-platform Python utility and educational study examining client-side PDF licensing checks and defensive integrity architectures.
                     </p>
                 </div>
 
                 <div class="space-y-2 pt-2">
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                        <span>INSTALLATION</span>
+                    <div class="text-[11px] font-mono text-slate-400">SOURCE &amp; WEBSITE</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/SejdaCrack.git</code></pre>
                     </div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn" data-copy="https://mini-page.github.io/SejdaCrack/"><i class="fa-regular fa-copy"></i> Copy Link</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>https://mini-page.github.io/SejdaCrack/</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 10: skfitness -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="uiux software" data-search="skfitness responsive web ui html css business brand gym portal">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-orange-400 bg-orange-500/10 px-2.5 py-0.5 rounded-full border border-orange-500/20">Responsive Web UI</span>
+                        <div class="flex items-center gap-3 text-xs font-mono">
+                            <a href="https://mini-page.github.io/skfitness/" target="_blank" rel="noopener noreferrer" class="text-soc-primary hover:underline">Live</a>
+                            <a href="https://github.com/mini-page/skfitness" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+                                GitHub <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">skfitness</h2>
+                    <p class="text-sm text-slate-400">
+                        Responsive fitness business portal prioritizing clean visual hierarchy, trust-first service blocks, and zero-bloat mobile loading.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">SOURCE &amp; LIVE SITE</div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
                         <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/skfitness.git</code></pre>
                     </div>
-
-                    <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between mt-2">
-                        <span>LIVE PREVIEW</span>
-                    </div>
                     <div class="code-block-wrapper">
                         <button class="code-copy-btn" data-copy="https://mini-page.github.io/skfitness/"><i class="fa-regular fa-copy"></i> Copy Link</button>
                         <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-slate-300"><code>https://mini-page.github.io/skfitness/</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 11: rahulsoni.in -->
+            <div class="tool-card-item glass-panel p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+                data-category="uiux software" data-search="rahulsoni minimal ui design personal branding html portfolio">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">Minimal Web Design</span>
+                        <a href="https://github.com/mini-page/rahulsoni.in" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1">
+                            GitHub <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h2 class="text-xl font-display font-bold text-slate-100">rahulsoni.in</h2>
+                    <p class="text-sm text-slate-400">
+                        Minimalist personal brand website balancing generous whitespace, editorial typography, and clean identity presentation.
+                    </p>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <div class="text-[11px] font-mono text-slate-400">SOURCE REPOSITORY</div>
+                    <div class="code-block-wrapper">
+                        <button class="code-copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <pre class="code-block text-xs font-mono p-3 rounded-lg bg-slate-950 overflow-x-auto text-emerald-400"><code>git clone https://github.com/mini-page/rahulsoni.in.git</code></pre>
                     </div>
                 </div>
             </div>
@@ -430,14 +442,14 @@
         <div class="subpage-footer-container">
             <div class="space-y-2">
                 <div class="font-display font-bold text-lg text-slate-200">
-                    UG<span class="text-soc-primary">-SOC</span> System Console
+                    UG<span class="text-soc-primary">-SOC</span> Console
                 </div>
                 <p class="text-xs text-slate-500 max-w-sm">
-                    Security operations, automation engineering, and systems research by Umang Gupta.
+                    UI/UX design, software engineering, workflow architecture, and security systems by Umang Gupta.
                 </p>
                 <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 mt-2">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Console Status: Online & Operational</span>
+                    <span>Console Status: Online &amp; Operational</span>
                 </div>
             </div>
 
