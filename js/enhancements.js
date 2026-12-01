@@ -1353,17 +1353,16 @@ function initCertificateModal() {
         });
     });
 
-    // Handle all academic & resume documents with data-doc-pdf
-    document.querySelectorAll('[data-doc-pdf]').forEach((doc) => {
+    // Handle all academic & resume documents with data-doc-pdf (dynamic lookup at click time)
+    document.addEventListener('click', (e) => {
+        const doc = e.target.closest('[data-doc-pdf]');
+        if (!doc) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const src = doc.getAttribute('data-doc-pdf');
         const title = doc.getAttribute('data-doc-title') || 'Academic Document';
         if (!src) return;
-
-        doc.addEventListener('click', (e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            openModal(src, title, '', 'pdf');
-        });
+        e.preventDefault();
+        openModal(src, title, '', 'pdf');
     });
 
     // Project card click delegation to repo link
@@ -1829,7 +1828,11 @@ function initSubpageInteractions() {
     // 6. Initialize Case Study Terminal Simulations
     initCaseStudySimulations();
 
-    // 7. Global Escape handler for subpage modals
+    // 7. Initialize Role Resume Console & Project Domain Filters
+    initRoleResumeConsole();
+    initProjectDomainFilters();
+
+    // 8. Global Escape handler for subpage modals
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             const articleModalEl = document.getElementById('articleModal');
@@ -1843,6 +1846,169 @@ function initSubpageInteractions() {
                 document.body.style.overflow = '';
             }
         }
+    });
+}
+
+// ========== 28. ROLE-BASED ATS RESUME CONSOLE ==========
+const RESUME_PROFILES = {
+    uiux: {
+        roleLabel: 'UI/UX Designer',
+        headline: 'UI/UX & Product Designer',
+        summary: 'Human-centered interface designer combining Figma design tokens, WCAG accessibility, responsive systems, and live frontend prototyping (React, TypeScript, Kotlin Jetpack) to remove user friction.',
+        focusStat: 'UI/UX Design',
+        pdf: './assets/resumes/UmangGupta_UI_UX_Designer_Resume.pdf',
+        downloadName: 'UmangGupta_UI_UX_Designer_Resume.pdf',
+        modalTitle: 'Umang Gupta — UI/UX Designer Resume (ATS PDF)',
+        tags: ['Figma', 'Design Systems', 'Interaction Design', 'Responsive UI', 'Accessibility (WCAG)', 'TypeScript / React', 'Kotlin Jetpack', 'CSS Architecture']
+    },
+    dev: {
+        roleLabel: 'Software Developer',
+        headline: 'Software Developer (Web, Android & CLI)',
+        summary: 'Product-minded full-stack and mobile engineer building production apps in TypeScript, React, Next.js, Kotlin/Jetpack, Flutter, Python, Go, and PowerShell with modular architectures.',
+        focusStat: 'Software Dev',
+        pdf: './assets/resumes/UmangGupta_Software_Developer_Resume.pdf',
+        downloadName: 'UmangGupta_Software_Developer_Resume.pdf',
+        modalTitle: 'Umang Gupta — Software Developer Resume (ATS PDF)',
+        tags: ['TypeScript', 'React / Next.js', 'Python', 'Kotlin / Android', 'Flutter / Dart', 'Go', 'Java', 'REST APIs / Git']
+    },
+    systems: {
+        roleLabel: 'Systems & Workflow Architect',
+        headline: 'Systems Architect & Workflow Designer',
+        summary: 'Engineered modular CLI orchestration suites, automated Windows/Linux pipelines, offline-first PWAs, and failure-safe workflows—automating 35+ repetitive processes and saving 120+ hours.',
+        focusStat: 'Architecture',
+        pdf: './assets/resumes/UmangGupta_Systems_Architect_Workflow_Resume.pdf',
+        downloadName: 'UmangGupta_Systems_Architect_Workflow_Resume.pdf',
+        modalTitle: 'Umang Gupta — Systems Architect & Workflow Resume (ATS PDF)',
+        tags: ['Workflow Design', 'Automation Pipelines', 'Windows Internals', 'Linux Systems', 'PowerShell', 'PWA / Caching', 'Cloud & BigData', 'Robocopy / VSS']
+    },
+    security: {
+        roleLabel: 'Security Consultant & SOC',
+        headline: 'Security Consultant & SOC Engineer',
+        summary: 'Security-focused practitioner specializing in vulnerability assessment, network & packet analysis (Nmap, Wireshark), AWS ransomware incident response, NTFS ACL hardening, and SecOps automation.',
+        focusStat: 'SecOps / SOC',
+        pdf: './assets/resumes/UmangGupta_Security_SOC_Resume.pdf',
+        downloadName: 'UmangGupta_Security_SOC_Resume.pdf',
+        modalTitle: 'Umang Gupta — Security & SOC Resume (ATS PDF)',
+        tags: ['SOC Operations', 'Vulnerability Assessment', 'Nmap / Wireshark', 'Incident Response', 'Digital Forensics', 'Kali Linux', 'Burp Suite', 'NTFS Security']
+    },
+    all: {
+        roleLabel: 'Multidisciplinary Profile',
+        headline: 'Full Multidisciplinary Resume',
+        summary: 'Complete snapshot spanning UI/UX Design, Software Development, Systems & Workflow Architecture, and Security Consulting—backed by 15+ deployed projects and a 9.7 CGPA BCA degree.',
+        focusStat: 'Full Stack + SOC',
+        pdf: './assets/UmangGupta_Resume.pdf',
+        downloadName: 'UmangGupta_Resume.pdf',
+        modalTitle: 'Umang Gupta — Master Resume (Latest 2026 ATS PDF)',
+        tags: ['UI/UX Design', 'Full-Stack Dev', 'Systems Design', 'Workflow Automation', 'Security / SOC', 'Python / TS', 'Kotlin', 'PowerShell']
+    }
+};
+
+function selectResumeRole(roleKey, shouldScroll = false) {
+    const profile = RESUME_PROFILES[roleKey] || RESUME_PROFILES.uiux;
+    const tabs = document.querySelectorAll('[data-resume-role]');
+    const titleEl = document.getElementById('resumeRoleTitle');
+    const summaryEl = document.getElementById('resumeRoleSummary');
+    const tagsEl = document.getElementById('resumeRoleTags');
+    const focusStatEl = document.getElementById('resumeFocusStat');
+    const previewBtns = document.querySelectorAll('[data-resume-preview]');
+    const downloadBtn = document.getElementById('resumeDownloadBtn');
+
+    tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-resume-role') === roleKey;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (titleEl) titleEl.textContent = profile.headline;
+    if (summaryEl) summaryEl.textContent = profile.summary;
+    if (focusStatEl) focusStatEl.textContent = profile.focusStat;
+
+    if (tagsEl) {
+        const palette = [
+            'bg-blue-50 text-blue-600',
+            'bg-purple-50 text-purple-600',
+            'bg-cyan-50 text-cyan-600',
+            'bg-pink-50 text-pink-600',
+            'bg-emerald-50 text-emerald-600',
+            'bg-amber-50 text-amber-600',
+            'bg-violet-50 text-violet-600',
+            'bg-rose-50 text-rose-600'
+        ];
+        tagsEl.innerHTML = profile.tags
+            .map((tag, i) => `<span class="px-3 py-1 ${palette[i % palette.length]} rounded-full text-xs sm:text-sm">${tag}</span>`)
+            .join('');
+    }
+
+    previewBtns.forEach((btn) => {
+        btn.setAttribute('href', profile.pdf);
+        btn.setAttribute('data-doc-pdf', profile.pdf);
+        btn.setAttribute('data-doc-title', profile.modalTitle);
+    });
+
+    if (downloadBtn) {
+        downloadBtn.setAttribute('href', profile.pdf);
+        downloadBtn.setAttribute('download', profile.downloadName);
+    }
+
+    if (shouldScroll) {
+        document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+window.selectResumeRole = selectResumeRole;
+
+function initRoleResumeConsole() {
+    const tabs = document.querySelectorAll('[data-resume-role]');
+    if (!tabs.length) return;
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const roleKey = tab.getAttribute('data-resume-role');
+            window.ugSocSound?.play('click');
+            selectResumeRole(roleKey, false);
+        });
+    });
+
+    // Hero role pills also pick the role cleanly & scroll to resume console
+    document.querySelectorAll('[data-hero-role]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+            const roleKey = pill.getAttribute('data-hero-role');
+            window.ugSocSound?.play('click');
+            selectResumeRole(roleKey, true);
+        });
+    });
+}
+
+// ========== 29. PROJECT DOMAIN FILTERS ==========
+function initProjectDomainFilters() {
+    const pills = document.querySelectorAll('[data-project-filter]');
+    const grid = document.getElementById('projectsGrid');
+    const toggleBtn = document.getElementById('projectsToggle');
+    if (!pills.length || !grid) return;
+
+    const cards = grid.querySelectorAll('.project-card');
+
+    pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            const domain = pill.getAttribute('data-project-filter') || 'all';
+            window.ugSocSound?.play('click');
+
+            pills.forEach((p) => p.classList.toggle('active', p === pill));
+
+            // When filtering to a specific discipline, reveal hidden collapsible cards so all matches appear
+            if (domain !== 'all') {
+                grid.classList.add('is-expanded');
+                if (toggleBtn) toggleBtn.style.display = 'none';
+            } else {
+                if (toggleBtn) toggleBtn.style.display = '';
+            }
+
+            cards.forEach((card) => {
+                const cats = (card.getAttribute('data-domains') || '').split(' ').filter(Boolean);
+                const visible = domain === 'all' || cats.includes(domain);
+                card.style.display = visible ? '' : 'none';
+            });
+        });
     });
 }
 

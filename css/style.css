@@ -3187,3 +3187,156 @@ details > summary::-webkit-details-marker {
     animation: modal-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* ========================================================
+   CALM HERO & MULTIDISCIPLINARY ROLE CONSOLE
+   ======================================================== */
+
+.hero-clean {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+}
+
+.hero-role-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hero-role-pill:hover {
+    border-color: var(--soc-primary);
+    color: var(--soc-primary);
+    transform: translateY(-1px);
+}
+
+.hero-icon-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.hero-icon-link:hover {
+    color: var(--soc-primary);
+    border-color: var(--soc-primary);
+    transform: translateY(-2px);
+}
+
+/* Role Resume Selector */
+.resume-role-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+}
+
+.resume-role-tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.resume-role-tab:hover {
+    border-color: var(--soc-primary);
+    color: var(--text-heading);
+    transform: translateY(-1px);
+}
+
+.resume-role-tab.active {
+    background: var(--soc-primary);
+    border-color: var(--soc-primary);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.35);
+}
+
+.resume-ats-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #059669;
+}
+
+[data-theme="dark"] .resume-ats-badge {
+    color: #34d399;
+}
+
+.resume-quick-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    transition: all 0.2s ease;
+}
+
+.resume-quick-card:hover {
+    border-color: var(--soc-primary);
+    transform: translateY(-1px);
+}
+
+.project-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-filter-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.project-filter-pill:hover {
+    border-color: var(--soc-primary);
+    color: var(--text-heading);
+}
+
+.project-filter-pill.active {
+    background: var(--soc-primary);
+    border-color: var(--soc-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+

@@ -3,8 +3,8 @@
  * Provides offline functionality and performance optimization through caching
  */
 
-const CACHE_NAME = 'ug-soc-v1.3.0';
-const RUNTIME_CACHE = 'ug-soc-runtime-v1.3.0';
+const CACHE_NAME = 'ug-soc-v1.4.0';
+const RUNTIME_CACHE = 'ug-soc-runtime-v1.4.0';
 
 // Resources to cache immediately
 const PRECACHE_URLS = [
@@ -33,6 +33,10 @@ const PRECACHE_URLS = [
     './assets/project-skfitness.svg',
     './assets/project-rahulsoni.svg',
     './assets/UmangGupta_Resume.pdf',
+    './assets/resumes/UmangGupta_UI_UX_Designer_Resume.pdf',
+    './assets/resumes/UmangGupta_Software_Developer_Resume.pdf',
+    './assets/resumes/UmangGupta_Systems_Architect_Workflow_Resume.pdf',
+    './assets/resumes/UmangGupta_Security_SOC_Resume.pdf',
     './pwa/icon.svg',
     './pwa/icon-72.png',
     './pwa/icon-96.png',

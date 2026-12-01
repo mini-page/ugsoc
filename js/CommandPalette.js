@@ -24,7 +24,22 @@ const commands = [
             { label: 'rahulsoni.in', url: 'https://github.com/mini-page/rahulsoni.in' },
         ]
     },
-    { icon: '<i class="fa-solid fa-file-lines" style="color:#FB923C;"></i>', title: 'Resume', subtitle: 'Section', type: 'section', target: 'resume', quickAction: 'downloadResume', quickLabel: 'Download' },
+    {
+        icon: '<i class="fa-solid fa-file-lines" style="color:#FB923C;"></i>',
+        title: 'Role-Tailored Resumes',
+        subtitle: 'ATS PDF Editions',
+        type: 'section',
+        target: 'resume',
+        quickAction: 'downloadResume',
+        quickLabel: 'Download',
+        chips: [
+            { label: 'UI/UX Designer PDF', url: 'assets/resumes/UmangGupta_UI_UX_Designer_Resume.pdf' },
+            { label: 'Software Developer PDF', url: 'assets/resumes/UmangGupta_Software_Developer_Resume.pdf' },
+            { label: 'Systems & Workflow PDF', url: 'assets/resumes/UmangGupta_Systems_Architect_Workflow_Resume.pdf' },
+            { label: 'Security & SOC PDF', url: 'assets/resumes/UmangGupta_Security_SOC_Resume.pdf' },
+            { label: 'Master PDF', url: 'assets/UmangGupta_Resume.pdf' }
+        ]
+    },
     { icon: '<i class="fa-solid fa-certificate" style="color:#22C55E;"></i>', title: 'Certifications', subtitle: 'Section', type: 'section', target: 'certifications' },
     { icon: '<i class="fa-solid fa-briefcase" style="color:#60A5FA;"></i>', title: 'Experience', subtitle: 'Section', type: 'section', target: 'experience' },
     { icon: '<i class="fa-solid fa-envelope" style="color:#F97316;"></i>', title: 'Contact', subtitle: 'Section', type: 'section', target: 'contact', quickAction: 'email', quickLabel: 'Email' },
