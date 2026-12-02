@@ -146,66 +146,45 @@
 
         <!-- HERO SECTION (CALM, SPACIOUS, MULTI-ROLE) -->
         <header class="relative scroll-reveal hero-clean" id="hero">
-            <div class="mb-7 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-                <div class="inline-flex items-center gap-2.5 text-slate-500">
-                    <span class="status-dot"></span>
-                    <span>Available for Opportunities · Lucknow, India</span>
-                </div>
-                <button type="button" onclick="toggleCommandPalette()"
-                    class="inline-flex items-center gap-2 text-slate-400 hover:text-soc-primary transition-colors"
-                    title="Open Command Palette (Ctrl+K)">
-                    <span>Quick Jump</span>
-                    <span class="command-key text-[10px]">Ctrl+K</span>
-                </button>
+            <div class="mb-7 flex items-center gap-2.5 font-mono text-xs text-slate-500">
+                <span class="status-dot"></span>
+                <span>Available for Opportunities · Lucknow, India</span>
             </div>
 
             <h1
                 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6 max-w-4xl">
-                I design &amp; architect <span class="typing-text"
-                    data-phrases="intuitive interfaces.,reliable software.,frictionless workflows.,resilient security tools.">intuitive
-                    interfaces.</span>
+                <span class="block">I design &amp; architect</span>
+                <span class="typing-slot">
+                    <span class="typing-sizer" aria-hidden="true">resilient security tools.</span>
+                    <span class="typing-text-wrap">
+                        <span class="typing-text"
+                            data-phrases="intuitive interfaces.,reliable software.,frictionless workflows.,resilient security tools.">intuitive interfaces.</span>
+                    </span>
+                </span>
             </h1>
 
             <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-2xl leading-relaxed font-light">
                 Umang Gupta — UI/UX Designer, Software Developer, Systems Architect &amp; Security Consultant focused on turning complexity into calm, automated experiences.
             </p>
 
-            <!-- Interactive Role Tracks (selects matching tailored ATS resume) -->
-            <div class="mb-9 flex flex-wrap items-center gap-2.5" aria-label="Target roles">
-                <button type="button" class="hero-role-pill" data-hero-role="uiux">
-                    <i class="fa-solid fa-pen-ruler text-soc-primary text-[11px]"></i>
-                    <span>UI/UX Designer</span>
-                </button>
-                <button type="button" class="hero-role-pill" data-hero-role="dev">
-                    <i class="fa-solid fa-code text-sky-500 text-[11px]"></i>
-                    <span>Software Developer</span>
-                </button>
-                <button type="button" class="hero-role-pill" data-hero-role="systems">
-                    <i class="fa-solid fa-diagram-project text-soc-accent text-[11px]"></i>
-                    <span>Systems &amp; Workflow Architect</span>
-                </button>
-                <button type="button" class="hero-role-pill" data-hero-role="security">
-                    <i class="fa-solid fa-shield-halved text-soc-success text-[11px]"></i>
-                    <span>Security &amp; SOC Consultant</span>
-                </button>
-            </div>
-
             <!-- Focused Primary Actions -->
             <div class="flex flex-wrap items-center gap-4 mb-8">
                 <a href="#projects"
-                    class="px-6 py-3 rounded-xl bg-soc-primary text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-soc-primary/20 inline-flex items-center gap-2">
+                    class="hero-cta px-6 py-3 rounded-xl bg-soc-primary text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-soc-primary/20 inline-flex items-center gap-2">
                     <span>Explore Work</span>
                     <i class="fa-solid fa-arrow-down text-xs"></i>
                 </a>
                 <a href="#resume"
-                    class="px-6 py-3 rounded-xl glass-panel font-semibold hover:border-soc-primary transition-all inline-flex items-center gap-2">
+                    class="hero-cta px-6 py-3 rounded-xl glass-panel font-semibold hover:border-soc-primary transition-all inline-flex items-center gap-2">
                     <i class="fa-solid fa-file-pdf text-soc-accent"></i>
                     <span>Role Resumes (PDF)</span>
                 </a>
-                <a href="https://cal.com/ug5711" target="_blank" rel="noopener noreferrer"
-                    class="px-3 py-3 text-sm font-mono text-slate-500 hover:text-soc-primary transition-colors inline-flex items-center gap-2">
-                    <span>Schedule Call</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                <a href="https://wa.me/919621272014" target="_blank" rel="noopener noreferrer"
+                    class="hero-cta hero-cta-whatsapp px-5 py-3 rounded-xl glass-panel font-semibold transition-all inline-flex items-center gap-2"
+                    aria-label="Schedule a call or message on WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-soc-success text-base"></i>
+                    <span>Schedule Call / Msg</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-70"></i>
                 </a>
             </div>
 
@@ -227,7 +206,7 @@
                     class="hero-icon-link" aria-label="Telegram" title="Telegram">
                     <i class="fa-brands fa-telegram"></i>
                 </a>
-                <a href="https://wa.me/9621272014" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/919621272014" target="_blank" rel="noopener noreferrer"
                     class="hero-icon-link" aria-label="WhatsApp" title="WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
@@ -258,7 +237,7 @@
                         <span class="text-xs font-mono text-slate-400">Products &amp; Tools</span>
                         <i class="fa-solid fa-layer-group text-soc-primary"></i>
                     </div>
-                    <div class="text-3xl font-bold text-slate-600 metric-value" data-count="15">0</div>
+                    <div class="text-3xl font-bold text-slate-600 metric-value" data-count="20">0</div>
                     <p class="text-xs text-slate-400 mt-1">Apps, UIs &amp; CLI tools shipped</p>
                 </div>
             </div>
@@ -276,40 +255,116 @@
         <!-- ABOUT SECTION -->
         <section id="about" class="scroll-reveal">
             <span class="section-label text-lg mb-6 block border-b border-slate-200 pb-2">About Me</span>
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="glass-panel p-6 rounded-2xl hover-lift scroll-reveal-left">
-                    <h3 class="font-bold text-xl mb-4 text-slate-500">Who I Am</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        <span class="status-dot text-green-500">|</span>
-                        I'm <span class="text-green-500 font-bold">Umang Gupta</span>, a BCA Computer Programming graduate (9.7 CGPA) working at the intersection of
-                        <span class="font-semibold">UI/UX design</span>, <span class="font-semibold">software engineering</span>,
-                        <span class="font-semibold">workflow systems</span>, and <span class="font-semibold">security operations</span>.
-                    </p>
-                    <p class="text-slate-600 leading-relaxed">
-                        <span class="status-dot-blue text-blue-500">|</span>
-                        My philosophy is simple: great systems shouldn't fight the user. Whether crafting mobile interfaces, orchestrating pipelines, or hardening infrastructure, I optimize for clarity, speed, and zero friction.
-                    </p>
+
+            <div class="grid gap-8 about-layout">
+                <!-- Left: Curated Matrix Portrait Card -->
+                <div class="about-portrait-card glass-panel hover-lift scroll-reveal-left" id="aboutPortraitCard">
+                    <img src="assets/Gallery/41.png"
+                        alt="Umang Gupta — UI/UX Designer, Software Developer & Systems Architect"
+                        class="about-portrait-img about-portrait-img--current" decoding="async">
+                    <img src="assets/Gallery/41.png" alt="" aria-hidden="true"
+                        class="about-portrait-img about-portrait-img--next" decoding="async">
+                    <canvas class="about-matrix-canvas" aria-hidden="true"></canvas>
+                    <div class="about-portrait-badge">
+                        <span class="status-dot"></span>
+                        <span>Umang Gupta · Lucknow</span>
+                    </div>
+                    <button type="button" class="about-portrait-next" id="aboutPortraitNext"
+                        aria-label="Switch portrait photo with Matrix transition"
+                        title="Next portrait">
+                        <span id="aboutPortraitIndex">1 / 7</span>
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <div class="about-portrait-overlay">
+                        <p class="about-portrait-quote font-display font-bold" id="aboutPortraitQuote">
+                            Design-first builder. Systems thinker.
+                        </p>
+                        <div class="about-portrait-meta">
+                            <span>BCA &rsquo;26 · 9.7 CGPA</span>
+                            <a href="pages/vault.html" class="about-vault-link"
+                                aria-label="View more photos and assets in Vault">
+                                <span>Vault</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="glass-panel p-6 rounded-2xl hover-lift scroll-reveal-right">
-                    <h3 class="font-bold text-xl mb-4 text-slate-500">Core Disciplines</h3>
-                    <ul class="space-y-3 text-slate-600">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-pen-ruler text-soc-primary mt-1"></i>
-                            <span><strong>UI/UX Design:</strong> Figma prototyping, design systems, responsive UX &amp; interactive flows</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-code text-soc-primary mt-1"></i>
-                            <span><strong>Software Development:</strong> Web (React/Next.js/TS), Android (Kotlin/Jetpack), Flutter &amp; CLI</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-diagram-project text-soc-primary mt-1"></i>
-                            <span><strong>Systems &amp; Workflows:</strong> Automation pipelines, state-safe wrappers &amp; performance architecture</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-shield-halved text-soc-primary mt-1"></i>
-                            <span><strong>Security Consulting &amp; SOC:</strong> Vulnerability audits, network analysis &amp; SecOps tooling</span>
-                        </li>
-                    </ul>
+
+                <!-- Right: Narrative Hook & Core Disciplines -->
+                <div class="about-content-col space-y-6 scroll-reveal-right">
+                    <div class="glass-panel p-6 sm:p-8 rounded-2xl about-story-card">
+                        <div class="about-story-kicker font-mono text-xs uppercase tracking-wider mb-2">
+                            Who I Am
+                        </div>
+                        <h3 class="about-story-heading font-display text-2xl sm:text-3xl font-bold mb-4">
+                            Great systems shouldn&rsquo;t fight the user.
+                        </h3>
+                        <p class="about-story-body leading-relaxed mb-4">
+                            I&rsquo;m <strong>Umang Gupta</strong>, a Computer Programming graduate (9.7 CGPA) working at the intersection of
+                            <strong>UI/UX design</strong>, <strong>software engineering</strong>, <strong>workflow automation</strong>, and <strong>security operations</strong>.
+                        </p>
+                        <p class="about-story-body leading-relaxed mb-6">
+                            Whether I&rsquo;m prototyping mobile interfaces, shipping full-stack apps, or hardening infrastructure, I obsess over turning messy multi-step friction into calm, fast, human-friendly tools.
+                        </p>
+                        <div class="about-proof-row">
+                            <span class="about-proof-chip"><i class="fa-solid fa-layer-group text-soc-primary"></i> 20+ Tools Shipped</span>
+                            <span class="about-proof-chip"><i class="fa-solid fa-bolt text-soc-accent"></i> 35+ Workflows Automated</span>
+                            <a href="#projects" class="about-story-cta">
+                                <span>See the work</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="glass-panel p-4 rounded-2xl hover-lift about-discipline-card">
+                            <div class="about-discipline-head">
+                                <span class="about-discipline-icon about-discipline-icon--uiux">
+                                    <i class="fa-solid fa-pen-ruler"></i>
+                                </span>
+                                <h4 class="font-bold text-base">UI/UX Design</h4>
+                            </div>
+                            <p class="text-xs leading-relaxed">
+                                Figma design systems, responsive layouts &amp; low-friction user flows.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel p-4 rounded-2xl hover-lift about-discipline-card">
+                            <div class="about-discipline-head">
+                                <span class="about-discipline-icon about-discipline-icon--dev">
+                                    <i class="fa-solid fa-code"></i>
+                                </span>
+                                <h4 class="font-bold text-base">Software Development</h4>
+                            </div>
+                            <p class="text-xs leading-relaxed">
+                                React, Next.js, TypeScript, Android (Kotlin/Jetpack), Flutter &amp; CLI tools.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel p-4 rounded-2xl hover-lift about-discipline-card">
+                            <div class="about-discipline-head">
+                                <span class="about-discipline-icon about-discipline-icon--systems">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                </span>
+                                <h4 class="font-bold text-base">Systems &amp; Workflows</h4>
+                            </div>
+                            <p class="text-xs leading-relaxed">
+                                State-safe automation pipelines, orchestration &amp; performance tuning.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel p-4 rounded-2xl hover-lift about-discipline-card">
+                            <div class="about-discipline-head">
+                                <span class="about-discipline-icon about-discipline-icon--security">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </span>
+                                <h4 class="font-bold text-base">Security &amp; SOC</h4>
+                            </div>
+                            <p class="text-xs leading-relaxed">
+                                Vulnerability audits, packet inspection &amp; practical SecOps tooling.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -482,7 +537,7 @@
             <span class="section-label text-lg mb-6 block border-b border-slate-200 pb-2">Selected Work &amp; Systems</span>
 
             <div class="project-filter-bar" role="group" aria-label="Filter projects by discipline">
-                <button type="button" class="project-filter-pill active" data-project-filter="all">All Work (10)</button>
+                <button type="button" class="project-filter-pill active" data-project-filter="all">All Work (20)</button>
                 <button type="button" class="project-filter-pill" data-project-filter="uiux">UI/UX &amp; Web</button>
                 <button type="button" class="project-filter-pill" data-project-filter="software">Software &amp; Mobile</button>
                 <button type="button" class="project-filter-pill" data-project-filter="systems">Systems &amp; Workflows</button>
@@ -490,9 +545,8 @@
             </div>
 
             <div id="projectsGrid" class="projects-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- PROJECT 0: Cleanify (TOP TIER) -->
+                <!-- PROJECT 1: Cleanify (TOP TIER - 18★) -->
                 <div class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border-2 border-soc-primary/40 hover:border-soc-primary hover:shadow-xl hover:shadow-soc-primary/20 cursor-pointer" data-domains="uiux software systems" data-repo="https://github.com/mini-page/Cleanify" role="article" tabindex="0">
-
                     <div class="image-wrap bg-soc-primary/10 border border-soc-primary/20">
                         <div class="text-center text-soc-primary">
                             <i class="fa-solid fa-mobile-screen text-2xl mb-2 block"></i>
@@ -507,18 +561,13 @@
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
                             <a href="https://github.com/mini-page/Cleanify" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>Cleanify</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            A modern, powerful and feature-rich media management app for Android featuring a
-                            swipe-to-sort interface and advanced duplicate/similar media detection & many more.
+                            Modern Android media manager featuring a swipe-to-sort gesture UI and offline duplicate/similar photo detection.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Cluttered media
-                                galleries and duplicate files waste storage.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Swipe-to-sort UI +
-                                similarity detection algorithm.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Fast media cleanup
-                                & organization.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Reclaimed storage,
-                                cleaner gallery.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Cluttered galleries and duplicate media waste storage.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Swipe-to-sort Jetpack UI + similarity detection.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Fast zero-telemetry media cleanup.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> 18+ GitHub stars &amp; reclaimed device storage.</div>
                         </div>
                     </div>
                     <div class="project-footer">
@@ -533,39 +582,131 @@
                     </div>
                 </div>
 
-                <!-- PROJECT 1: asllock -->
-                <a href="https://github.com/mini-page/asllock" target="_blank" rel="noopener noreferrer" data-domains="security systems"
-                    class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
+                <!-- PROJECT 2: Secura (1★) -->
+                <div class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="security software uiux" data-repo="https://github.com/mini-page/Secura" role="article" tabindex="0">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-secura.svg" alt="Secura thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">SECURE VAULT • FULL-STACK</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
+                            <a href="https://github.com/mini-page/Secura" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>Secura</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Encrypted personal vault and secure file storage system engineered for protected document access and clean UX.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Sensitive files need controlled, frictionless vaulting.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Django + MySQL backend with modern web frontend.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Structured, hardened file storage vault.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Safer asset organization &amp; access control.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Django</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">JavaScript</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">MySQL</span>
+                        <a href="https://home-secura.vercel.app" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: FinX / Xpensa (1★) -->
+                <div class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="software uiux" data-repo="https://github.com/mini-page/FinX" role="article" tabindex="0">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-finx.svg" alt="FinX Xpensa thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">FINTECH • FLUTTER APP</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-emerald-600 transition-colors">
+                            <a href="https://github.com/mini-page/FinX" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>FinX (Xpensa)</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Minimalist Flutter income &amp; expense tracker built for logging spending in seconds and keeping finances clear.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Heavy finance apps make daily logging tedious.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Fast Flutter UI with clean cashflow summaries.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Seconds-fast expense capture.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Effortless personal budgeting clarity.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Flutter</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Dart</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">FinTech</span>
+                        <a href="https://mini-page.github.io/FinX/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4: SejdaCrack (8★) -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="security software" data-repo="https://github.com/mini-page/SejdaCrack" role="article" tabindex="0">
+                    <div class="image-wrap bg-slate-700 rounded-lg overflow-hidden">
+                        <img src="assets/project-sejdacrack.svg" alt="SejdaCrack thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">PDF TOOL / PATCH</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-red-500 transition-colors">
+                            <a href="https://github.com/mini-page/SejdaCrack" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>SejdaCrack</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a>
+                        </h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Cross-platform PDF permissions tooling and defensive licensing study for educational research.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Locked PDF workflows slow document edits.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Cross-platform Python patch utility.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Educational app-integrity breakdown.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> 8+ GitHub stars across Win/Linux/macOS.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Python</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">HTML</span>
+                        <a href="https://mini-page.github.io/SejdaCrack/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5: asllock -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="security systems" data-repo="https://github.com/mini-page/asllock" role="article" tabindex="0">
                     <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
                         <img src="assets/project-asllock.svg" alt="asllock thumbnail" class="project-thumb" loading="lazy" decoding="async">
                     </div>
                     <div class="flex-1">
                         <div class="text-xs font-mono text-slate-400 mb-1">ACCESS CONTROL / TUI</div>
-                        <h3
-                            class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
-                            asllock</h3>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
+                            <a href="https://github.com/mini-page/asllock" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>asllock</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            TUI tool to lock/unlock directories safely on Windows using NTFS ACLs.
+                            Windows CLI + TUI tool in PowerShell to lock/unlock directories safely using NTFS ACLs (icacls).
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Manual ACLs are
-                                error-prone.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> TUI wrapper over
-                                `icacls`.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> One-flow access control.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster lock/unlock
-                                cycles.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Manual NTFS ACL edits are error-prone.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Safe TUI wrapper over `icacls`.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> One-flow folder access control.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster, reversible lockdown cycles.</div>
                         </div>
                     </div>
                     <div class="project-footer">
                         <span class="text-xs font-mono px-2 py-1 tag-colored">PowerShell</span>
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">TUI</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">NTFS ACL</span>
+                        <a href="https://mini-page.github.io/asllock/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Website
+                        </a>
                     </div>
-                </a>
+                </div>
 
-                <!-- PROJECT 2: TheSecretJuice -->
-                <div class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="systems security software" data-repo="https://github.com/mini-page/TheSecretJuice" role="article" tabindex="0">
+                <!-- PROJECT 6: TheSecretJuice -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="systems security software" data-repo="https://github.com/mini-page/TheSecretJuice" role="article" tabindex="0">
                     <div class="image-wrap bg-slate-800 rounded-lg overflow-hidden">
                         <img src="assets/project-secretjuice.svg" alt="TheSecretJuice thumbnail" class="project-thumb" loading="lazy" decoding="async">
                     </div>
@@ -574,17 +715,13 @@
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-accent transition-colors">
                             <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>TheSecretJuice</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            PowerShell module that extends common CLI tools to speed up security workflows.
+                            PowerShell module extending fzf, git, zoxide, cipher &amp; security CLI workflows for rapid terminal ops.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Repetitive CLI tasks
-                                slow down workflows.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Module layer that adds
-                                capabilities.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Faster, richer commands.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Reduced friction and
-                                quicker execution.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Repetitive CLI flags slow down terminal tasks.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Modular PowerShell command wrappers.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Faster, richer shell automation.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Reduced friction &amp; quicker SecOps triage.</div>
                         </div>
                     </div>
                     <div class="project-footer">
@@ -598,114 +735,7 @@
                     </div>
                 </div>
 
-                <!-- PROJECT 3: SejdaCrack -->
-                <div class="project-card group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-2 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="security software" data-repo="https://github.com/mini-page/SejdaCrack" role="article" tabindex="0">
-
-                    <!-- IMAGE -->
-                    <div class="image-wrap bg-slate-700 rounded-lg overflow-hidden">
-                        <img src="assets/project-sejdacrack.svg" alt="SejdaCrack thumbnail" class="project-thumb" loading="lazy" decoding="async">
-                    </div>
-
-                    <!-- TEXT -->
-                    <div class="flex-1">
-                        <div class="text-xs font-mono text-slate-400 mb-1">
-                            PDF TOOL / PATCH
-                        </div>
-
-                        <h3 class="font-bold text-lg mb-2 text-slate-800
-                           group-hover:text-red-500 transition-colors">
-                            <a href="https://github.com/mini-page/SejdaCrack" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>SejdaCrack</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a>
-                        </h3>
-
-                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Cross-platform PDF permissions tooling for educational use.
-                        </p>
-                        <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Locked PDFs block
-                                workflows.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Patch-based tooling.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Full-permission access.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster document tasks.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TAGS + BUTTON ROW -->
-                    <div class="project-footer">
-                        <span class="text-xs font-mono tag-colored">Python</span>
-                        <span class="text-xs font-mono tag-colored">HTML</span>
-                        <a href="https://mini-page.github.io/SejdaCrack/" target="_blank" rel="noopener noreferrer"
-                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
-                            Website
-                        </a>
-                    </div>
-                </div>
-
-
-
-                <!-- PROJECT 4: trackify -->
-                <a href="https://github.com/mini-page/trackify" target="_blank" rel="noopener noreferrer" data-domains="uiux software"
-                    class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
-                    <div class="image-wrap bg-gradient-to-br from-green-100 to-blue-100 rounded-lg overflow-hidden">
-                        <img src="assets/project-trackify.svg" alt="trackify thumbnail" class="project-thumb" loading="lazy" decoding="async">
-                    </div>
-                    <div class="flex-1">
-                        <div class="text-xs font-mono text-slate-400 mb-1">WELLNESS / WEB APP</div>
-                        <h3
-                            class="font-bold text-lg mb-2 text-slate-800 group-hover:text-emerald-600 transition-colors">
-                            trackify</h3>
-                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Unified wellness tracker for hydration, sleep, mood, and nutrition.
-                        </p>
-                        <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Wellness data is
-                                scattered.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Unified daily tracking.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Single dashboard.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Easier progress
-                                visibility.</div>
-                        </div>
-                    </div>
-                    <div class="project-footer">
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">Next.js</span>
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">TypeScript</span>
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">React</span>
-                    </div>
-                </a>
-
-                <!-- PROJECT 5: sniprun -->
-                <a href="https://github.com/mini-page/sniprun" target="_blank" rel="noopener noreferrer" data-domains="systems software"
-                    class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
-                    <div class="image-wrap bg-indigo-900 rounded-lg overflow-hidden">
-                        <img src="assets/project-sniprun.svg" alt="sniprun thumbnail" class="project-thumb" loading="lazy" decoding="async">
-                    </div>
-                    <div class="flex-1">
-                        <div class="text-xs font-mono text-slate-400 mb-1">CLI alias</div>
-                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-indigo-600 transition-colors">
-                            sniprun</h3>
-                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Short aliases for complex shell commands to speed up execution.
-                        </p>
-                        <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Long commands are
-                                error-prone.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Map to short aliases.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Reusable “snips”.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster, safer execution.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-footer">
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">Go</span>
-                        <span class="text-xs font-mono px-2 py-1 tag-colored">Shell</span>
-                    </div>
-                </a>
-
-                <!-- PROJECT 6: SyncMaster -->
+                <!-- PROJECT 7: SyncMaster (2★) -->
                 <a href="https://github.com/mini-page/SyncMaster" target="_blank" rel="noopener noreferrer" data-domains="systems uiux security"
                     class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
                     <div class="image-wrap bg-blue-900 rounded-lg overflow-hidden">
@@ -716,15 +746,13 @@
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-blue-600 transition-colors">
                             SyncMaster</h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Guided Robocopy UI with scheduling for reliable file sync.
+                            Guided Windows Robocopy UI with sync modes, profile management, scheduling &amp; audit logging.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Robocopy is cumbersome.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> UI + scheduling.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Repeatable syncs.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Fewer errors, faster
-                                backups.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Raw Robocopy syntax is cumbersome.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Interactive UI + profile scheduling.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Repeatable, logged file syncs.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Fewer errors &amp; reliable backups.</div>
                         </div>
                     </div>
                     <div class="project-footer">
@@ -733,27 +761,255 @@
                     </div>
                 </a>
 
-                <!-- PROJECT 7: Cyber-path -->
+                <!-- PROJECT 8: RegyMonitor -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="security systems" data-repo="https://github.com/mini-page/RegyMonitor" role="article" tabindex="0">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-regymonitor.svg" alt="RegyMonitor thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">WINDOWS SECURITY / MONITOR</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-accent transition-colors">
+                            <a href="https://github.com/mini-page/RegyMonitor" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>RegyMonitor</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Smart Windows Registry change monitoring system with real-time alerts for privacy and system integrity risks.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Silent registry edits risk privacy &amp; stability.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Intelligent delta analysis + real-time alerts.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Immediate visibility into system changes.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Proactive Windows hardening.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Security</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Windows</span>
+                        <a href="https://mini-page.github.io/RegyMonitor/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 9: mean-cli (1★) -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="systems software uiux" data-repo="https://github.com/mini-page/mean-cli" role="article" tabindex="0">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-meancli.svg" alt="mean-cli thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">TUI / CLI DICTIONARY</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-blue-600 transition-colors">
+                            <a href="https://github.com/mini-page/mean-cli" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>mean-cli</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Fast cross-platform terminal dictionary &amp; active-recall vocabulary builder powered by Go, Bubble Tea &amp; SQLite.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Browser lookups break terminal flow.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Bubble Tea TUI backed by local SQLite.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Instant word lookup + recall drills.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Zero-context-switch vocabulary practice.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Go</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Bubble Tea</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">SQLite</span>
+                        <a href="https://mini-page.github.io/mean-cli/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 10: trackify (1★) -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux software" data-repo="https://github.com/mini-page/trackify" role="article" tabindex="0">
+                    <div class="image-wrap bg-gradient-to-br from-green-100 to-blue-100 rounded-lg overflow-hidden">
+                        <img src="assets/project-trackify.svg" alt="trackify thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">WELLNESS / WEB APP</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-emerald-600 transition-colors">
+                            <a href="https://github.com/mini-page/trackify" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>trackify</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Unified wellness tracker built with React &amp; Next.js for hydration, sleep, mood, habits, and nutrition.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Wellness metrics live in scattered apps.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Unified Next.js + TypeScript dashboard.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Single calm daily health console.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Higher habit visibility &amp; consistency.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Next.js</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">TypeScript</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">React</span>
+                        <a href="https://track-ify.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 11: ZenFlow -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux systems software" data-repo="https://github.com/mini-page/ZenFlow" role="article" tabindex="0">
+                    <div class="image-wrap bg-indigo-50 rounded-lg overflow-hidden">
+                        <img src="assets/project-zenflow.svg" alt="ZenFlow thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">EXTENSION / FOCUS UX</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
+                            <a href="https://github.com/mini-page/ZenFlow" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>ZenFlow</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Browser extension built in TypeScript to calm digital noise and keep deep-work sessions distraction-free.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Browser clutter fractures attention.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Minimal TypeScript focus extension.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Quieter tabs &amp; calmer sessions.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Sustained focus during work blocks.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">TypeScript</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Extension</span>
+                        <a href="https://home-zenflow.vercel.app" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 12: iReader -->
+                <a href="https://github.com/mini-page/iReader" target="_blank" rel="noopener noreferrer" data-domains="software uiux"
+                    class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-ireader.svg" alt="iReader thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">MOBILE / RSVP READER</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-blue-600 transition-colors">
+                            iReader</h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Minimal, high-performance RSVP speed reader built with Flutter for smooth focal-point reading.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Long articles cause eye-tracking fatigue.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Rapid Serial Visual Presentation in Flutter.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Crisp, tunable WPM reading flow.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster comprehension with zero clutter.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Flutter</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Dart</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">RSVP</span>
+                    </div>
+                </a>
+
+                <!-- PROJECT 13: Playground -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux systems software" data-repo="https://github.com/mini-page/Playground" role="article" tabindex="0">
+                    <div class="image-wrap bg-purple-50 rounded-lg overflow-hidden">
+                        <img src="assets/project-playground.svg" alt="Playground thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">PRODUCTIVITY / OFFLINE APP</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-soc-primary transition-colors">
+                            <a href="https://github.com/mini-page/Playground" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>Playground</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Focused, offline-first productivity workspace unifying tasks, habit streaks, quick notes, and timers.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Online tools lag when offline or bloated.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Offline-first JS dashboard architecture.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Instant local-first daily cockpit.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Zero-latency habit &amp; task execution.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">JavaScript</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Offline</span>
+                        <a href="https://mini-page.github.io/Playground/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 14: sniprun -->
+                <a href="https://github.com/mini-page/sniprun" target="_blank" rel="noopener noreferrer" data-domains="systems software"
+                    class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
+                    <div class="image-wrap bg-indigo-900 rounded-lg overflow-hidden">
+                        <img src="assets/project-sniprun.svg" alt="sniprun thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">CLI ALIASES</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            sniprun</h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Fast Go CLI tool turning complex shell commands into short, memorable aliases called snips.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Long shell commands cause typos.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Map workflows to short snips in Go.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Reusable command shortcuts.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster, safer terminal execution.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Go</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">CLI</span>
+                    </div>
+                </a>
+
+                <!-- PROJECT 15: footo -->
+                <a href="https://github.com/mini-page/footo" target="_blank" rel="noopener noreferrer" data-domains="systems software"
+                    class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
+                    <div class="image-wrap bg-soc-dark rounded-lg overflow-hidden">
+                        <img src="assets/project-footo.svg" alt="footo thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">SHELL MODULES / WORKFLOWS</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-emerald-600 transition-colors">
+                            footo</h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Unified interface for creating &amp; running reusable shell script modules directly across Bash and PowerShell.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Utility scripts drift across OS shells.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Standardized module directory + active shell runner.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Portable Bash &amp; PowerShell tooling.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Cross-platform script reuse.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Bash</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">PowerShell</span>
+                    </div>
+                </a>
+
+                <!-- PROJECT 16: Cyber-path -->
                 <a href="https://github.com/mini-page/Cyber-path" target="_blank" rel="noopener noreferrer" data-domains="security uiux"
                     class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
                     <div class="image-wrap bg-teal-900 rounded-lg overflow-hidden">
                         <img src="assets/project-cyberpath.svg" alt="Cyber-path thumbnail" class="project-thumb" loading="lazy" decoding="async">
                     </div>
                     <div class="flex-1">
-                        <div class="text-xs font-mono text-slate-400 mb-1">EDUCATION / GUIDE</div>
+                        <div class="text-xs font-mono text-slate-400 mb-1">EDUCATION / ROADMAP</div>
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-teal-600 transition-colors">
                             Cyber-path</h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Structured cybersecurity roadmap for beginners with clear milestones.
+                            Structured cybersecurity learning roadmap guiding beginners step-by-step through core security tracks.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> No clear learning path.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Curated roadmap.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Step-by-step
-                                progression.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster learning momentum.
-                            </div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Security newcomers lack clear sequence.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Curated milestone-driven roadmap.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Guided skill progression.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster onboarding into SecOps.</div>
                         </div>
                     </div>
                     <div class="project-footer">
@@ -762,7 +1018,37 @@
                     </div>
                 </a>
 
-                <!-- PROJECT 8: skfitness -->
+                <!-- PROJECT 17: Vidyarthi -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux software" data-repo="https://github.com/mini-page/Vidyarthi" role="article" tabindex="0">
+                    <div class="image-wrap bg-blue-50 rounded-lg overflow-hidden">
+                        <img src="assets/project-vidyarthi.svg" alt="Vidyarthi thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">EDTECH / DIGITAL LIBRARY</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-blue-600 transition-colors">
+                            <a href="https://github.com/mini-page/Vidyarthi" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>Vidyarthi</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Curated digital library centralizing study guides, previous-year papers, notes, and e-books for students.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Exam materials are fragmented across drives.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Clean categorized digital study hub.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Instant resource discovery.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Faster exam &amp; research preparation.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">HTML</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">EdTech</span>
+                        <a href="https://mini-page.github.io/Vidyarthi/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 18: skfitness -->
                 <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux software" data-repo="https://github.com/mini-page/skfitness" role="article" tabindex="0">
                     <div class="image-wrap bg-orange-50 rounded-lg overflow-hidden">
                         <img src="assets/project-skfitness.svg" alt="skfitness thumbnail" class="project-thumb" loading="lazy" decoding="async">
@@ -772,23 +1058,19 @@
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-orange-500 transition-colors">
                             <a href="https://github.com/mini-page/skfitness" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>skfitness</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Premium gym website with clean layout, clear services, and strong branding.
+                            Premium gym &amp; fitness portal built with crisp hierarchy, training tracks, and responsive branding.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> No modern online
-                                presence.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Clean UI + clear info.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Premium feel and trust.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Easier outreach and
-                                clarity.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Local gym lacked a modern web presence.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> High-contrast responsive UI + clear services.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Trust-first showcase portal.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Improved member inquiries &amp; clarity.</div>
                         </div>
                     </div>
                     <div class="project-footer">
                         <span class="text-xs font-mono px-2 py-1 tag-colored">HTML</span>
                         <span class="text-xs font-mono px-2 py-1 tag-colored">CSS</span>
-                        <a href="https://mini-page.github.io/skfitness/" target="_blank" rel="noopener noreferrer"
+                        <a href="https://skfitness-theta.vercel.app/" target="_blank" rel="noopener noreferrer"
                             onclick="event.stopPropagation()"
                             class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
                             Live Demo
@@ -796,7 +1078,37 @@
                     </div>
                 </div>
 
-                <!-- PROJECT 9: rahulsoni.in -->
+                <!-- PROJECT 19: shalu-nutrition -->
+                <div class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30 cursor-pointer" data-domains="uiux software" data-repo="https://github.com/mini-page/shalu-nutrition" role="article" tabindex="0">
+                    <div class="image-wrap bg-emerald-50 rounded-lg overflow-hidden">
+                        <img src="assets/project-shalunutrition.svg" alt="shalu-nutrition thumbnail" class="project-thumb" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-mono text-slate-400 mb-1">CLINICAL UX / PORTFOLIO</div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-emerald-600 transition-colors">
+                            <a href="https://github.com/mini-page/shalu-nutrition" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center justify-between"><span>shalu-nutrition</span> <i class="fa-brands fa-github text-sm opacity-70"></i></a></h3>
+                        <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
+                            Clinical nutrition &amp; dietetics portfolio featuring 60fps hero motion and an interactive consultation toolkit.
+                        </p>
+                        <div class="project-popover">
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Clinical practice needed warm digital credibility.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> 60fps hero animations + interactive toolkit.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Polished, conversion-ready client site.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Elevated specialist brand presence.</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">HTML</span>
+                        <span class="text-xs font-mono px-2 py-1 tag-colored">Motion UI</span>
+                        <a href="https://mini-page.github.io/shalu-nutrition/" target="_blank" rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="live-demo ml-auto text-xs font-mono px-3 py-1 rounded-lg bg-soc-accent text-white hover:bg-orange-500 transition-colors">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 20: rahulsoni.in -->
                 <a href="https://github.com/mini-page/rahulsoni.in" target="_blank" rel="noopener noreferrer" data-domains="uiux software"
                     class="project-card project-collapsible group glass-panel p-6 rounded-2xl flex flex-col h-full hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-soc-primary/30">
                     <div class="image-wrap bg-gray-100 rounded-lg overflow-hidden">
@@ -807,16 +1119,13 @@
                         <h3 class="font-bold text-lg mb-2 text-slate-800 group-hover:text-slate-500 transition-colors">
                             rahulsoni.in</h3>
                         <p class="project-summary text-sm text-slate-500 mb-4 leading-relaxed">
-                            Minimal personal site that highlights identity and work.
+                            Minimal personal site balancing generous whitespace and crisp identity presentation.
                         </p>
                         <div class="project-popover">
-                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Personal branding needed
-                                a home.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Minimal layout.</div>
-                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Fast, elegant site.
-                            </div>
-                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Stronger online presence.
-                            </div>
+                            <div><span class="text-xs font-mono text-slate-300">Problem:</span> Personal branding needed a clean home.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Approach:</span> Minimal editorial layout.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Outcome:</span> Fast, lightweight portfolio site.</div>
+                            <div><span class="text-xs font-mono text-slate-300">Impact:</span> Stronger online presence.</div>
                         </div>
                     </div>
                     <div class="project-footer">
@@ -950,7 +1259,7 @@
                                 <span class="text-xs text-slate-400 font-mono">#002</span>
                             </div>
                             <p class="text-slate-500 text-sm">Shipped</p>
-                            <p class="text-2xl font-bold">15+ Apps</p>
+                            <p class="text-2xl font-bold">20+ Apps</p>
                         </div>
 
                         <div class="glass-panel p-4 rounded-xl hover-lift">

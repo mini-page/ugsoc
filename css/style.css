@@ -717,6 +717,17 @@ body::before {
 .command-chip[data-brand="snapchat"] { background: rgba(250, 204, 21, 0.95); border-color: rgba(250, 204, 21, 0.95); color: #111827; }
 .command-chip[data-brand="telegram"] { background: rgba(14, 165, 233, 0.9); border-color: rgba(14, 165, 233, 0.95); color: #0B1320; }
 
+.command-chip[data-brand="cleanify"],
+.command-chip[data-brand="secura"],
+.command-chip[data-brand="finx"],
+.command-chip[data-brand="regymonitor"],
+.command-chip[data-brand="mean-cli"],
+.command-chip[data-brand="zenflow"],
+.command-chip[data-brand="ireader"],
+.command-chip[data-brand="playground"],
+.command-chip[data-brand="footo"],
+.command-chip[data-brand="vidyarthi"],
+.command-chip[data-brand="shalu-nutrition"],
 .command-chip[data-brand="asllock"],
 .command-chip[data-brand="thesecretjuice"],
 .command-chip[data-brand="sejdacrack"],
@@ -1748,6 +1759,11 @@ main > section:last-of-type::after {
 .loading-screen.hidden {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-screen.hidden .loading-spinner {
+    animation: none !important;
 }
 
 .loading-spinner {
@@ -2186,11 +2202,6 @@ details > summary::-webkit-details-marker {
         font-size: 0.95rem;
     }
 
-    .typing-text {
-        display: inline-block;
-        max-width: 14ch;
-        min-height: 2.6em;
-    }
     .hero-proof-grid {
         display: flex !important;
         flex-wrap: nowrap;
@@ -2289,7 +2300,27 @@ details > summary::-webkit-details-marker {
     }
 }
 
-/* Typing Text */
+/* Typing Text & Reserved Layout Slot */
+.typing-slot {
+    display: grid;
+    width: 100%;
+    align-items: start;
+}
+
+.typing-sizer {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.typing-text-wrap {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
 .typing-text {
     display: inline;
     position: relative;
@@ -2310,12 +2341,13 @@ details > summary::-webkit-details-marker {
 
 .typing-text::after {
     content: '';
-    position: absolute;
-    right: -6px;
-    top: 0.15em;
-    width: 2px;
-    height: 0.9em;
-    background: currentColor;
+    display: inline-block;
+    width: 2.5px;
+    height: 0.85em;
+    margin-left: 4px;
+    vertical-align: -0.06em;
+    border-radius: 2px;
+    background: #F97316;
     animation: caret 0.8s step-end infinite;
 }
 
@@ -3196,31 +3228,30 @@ details > summary::-webkit-details-marker {
     padding-bottom: 1.5rem;
 }
 
-.hero-role-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: 9999px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-panel);
-    color: var(--text-body);
+.hero-cta {
+    min-height: 48px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
+    user-select: none;
+    touch-action: manipulation;
 }
 
-.hero-role-pill:hover {
-    border-color: var(--soc-primary);
-    color: var(--soc-primary);
+.hero-cta:hover {
     transform: translateY(-1px);
 }
 
+.hero-cta-whatsapp {
+    color: var(--text-heading);
+}
+
+.hero-cta-whatsapp:hover {
+    border-color: #10B981;
+    color: #10B981;
+}
+
 .hero-icon-link {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3229,12 +3260,299 @@ details > summary::-webkit-details-marker {
     background: var(--bg-panel);
     transition: all 0.2s ease;
     text-decoration: none;
+    touch-action: manipulation;
 }
 
 .hero-icon-link:hover {
     color: var(--soc-primary);
     border-color: var(--soc-primary);
     transform: translateY(-2px);
+}
+
+/* About Me Editorial Portrait & Story Layout */
+.about-layout {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .about-layout {
+        grid-template-columns: 0.86fr 1.14fr;
+    }
+}
+
+.about-portrait-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    min-height: 440px;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    background: #0f172a;
+}
+
+@media (min-width: 1024px) {
+    .about-portrait-card {
+        min-height: 100%;
+        aspect-ratio: auto;
+        max-width: none;
+    }
+}
+
+.about-portrait-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 18%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.about-portrait-img--current {
+    z-index: 0;
+}
+
+.about-portrait-img--next {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+}
+
+.about-portrait-card.is-matrix-active .about-portrait-img--current {
+    filter: contrast(1.08) saturate(1.12) brightness(0.92);
+}
+
+.about-matrix-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.about-portrait-card.is-matrix-active .about-matrix-canvas {
+    opacity: 1;
+}
+
+.about-portrait-card:hover .about-portrait-img {
+    transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-portrait-img {
+        transition: none;
+    }
+    .about-portrait-card:hover .about-portrait-img {
+        transform: none;
+    }
+    .about-matrix-canvas {
+        display: none;
+    }
+}
+
+.about-portrait-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(248, 250, 252, 0.16);
+    color: #f8fafc;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+}
+
+.about-portrait-next {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(248, 250, 252, 0.18);
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.about-portrait-next:hover {
+    background: rgba(139, 92, 246, 0.45);
+    border-color: rgba(167, 139, 250, 0.75);
+    color: #ffffff;
+}
+
+.about-portrait-overlay {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 3.5rem 1.35rem 1.25rem;
+    background: linear-gradient(
+        to top,
+        rgba(2, 6, 23, 0.92) 0%,
+        rgba(2, 6, 23, 0.62) 55%,
+        rgba(2, 6, 23, 0) 100%
+    );
+    color: #f8fafc;
+}
+
+.about-portrait-quote {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: #ffffff;
+    margin-bottom: 0.55rem;
+}
+
+.about-portrait-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #cbd5e1;
+}
+
+.about-vault-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(248, 250, 252, 0.12);
+    border: 1px solid rgba(248, 250, 252, 0.22);
+    color: #f8fafc;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.about-vault-link:hover {
+    background: rgba(139, 92, 246, 0.35);
+    border-color: rgba(167, 139, 250, 0.75);
+}
+
+.about-story-kicker {
+    color: var(--soc-primary);
+}
+
+.about-story-heading {
+    color: var(--text-heading);
+    line-height: 1.2;
+}
+
+.about-story-body {
+    color: var(--text-body);
+}
+
+.about-proof-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.25rem;
+}
+
+.about-proof-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.36rem 0.78rem;
+    border-radius: 9999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-heading);
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border-color);
+}
+
+.about-story-cta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--soc-primary);
+    text-decoration: none;
+    padding: 0.35rem 0.4rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.about-story-cta:hover {
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+.about-discipline-card {
+    border: 1px solid var(--border-panel);
+}
+
+.about-discipline-card h4 {
+    color: var(--text-heading);
+}
+
+.about-discipline-card p {
+    color: var(--text-muted);
+}
+
+.about-discipline-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.45rem;
+}
+
+.about-discipline-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.about-discipline-icon--uiux {
+    background: rgba(139, 92, 246, 0.14);
+    color: #8B5CF6;
+}
+
+.about-discipline-icon--dev {
+    background: rgba(14, 165, 233, 0.14);
+    color: #0EA5E9;
+}
+
+.about-discipline-icon--systems {
+    background: rgba(249, 115, 22, 0.14);
+    color: #F97316;
+}
+
+.about-discipline-icon--security {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10B981;
 }
 
 /* Role Resume Selector */
@@ -3339,4 +3657,23 @@ details > summary::-webkit-details-marker {
     font-weight: 600;
 }
 
+/* Global animation lifecycle pausing when off-tab or off-viewport */
+html.page-hidden *,
+html.page-hidden *::before,
+html.page-hidden *::after {
+    animation-play-state: paused !important;
+}
+
+.offscreen-paused,
+.offscreen-paused *,
+.offscreen-paused::before,
+.offscreen-paused::after,
+.typing-text.typing-paused::after {
+    animation-play-state: paused !important;
+}
+
+/* Hide caret cleanly when typing cycle is paused offscreen or on hidden tab */
+.typing-text.typing-paused::after {
+    opacity: 0;
+}
 

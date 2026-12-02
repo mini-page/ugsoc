@@ -15,6 +15,7 @@ const dismissLoadingScreen = () => {
         loadingScreen.style.opacity = '0';
         setTimeout(() => {
             loadingScreen.classList.add('hidden');
+            loadingScreen.style.display = 'none';
             document.body.classList.add('page-transition');
         }, 250);
     }
@@ -63,7 +64,7 @@ class MatrixRain {
         this.cachedScrollRatio = 0;
         this.cachedBaseHue = 24;
         this.cachedRange = 22;
-        this.isPageVisible = !document.hidden;
+        this.isPageVisible = !document.hidden && document.visibilityState === 'visible';
 
         this.updateThemeCache();
         this.init();
@@ -78,18 +79,35 @@ class MatrixRain {
         this.cachedRange = parseFloat(styles.getPropertyValue('--matrix-hue-range')) || 22;
     }
 
+    pauseLoop() {
+        if (this.animFrameId) {
+            cancelAnimationFrame(this.animFrameId);
+            this.animFrameId = null;
+        }
+    }
+
+    syncVisibility() {
+        this.isPageVisible = !document.hidden && document.visibilityState === 'visible';
+        if (!this.isPageVisible) {
+            this.pauseLoop();
+        } else if (this.isRunning && !this.animFrameId) {
+            this.lastTime = performance.now();
+            this.loop(this.lastTime);
+        }
+    }
+
     init() {
         window.addEventListener('resize', () => this.resize(), { passive: true });
         window.addEventListener('themechange', (e) => {
             this.theme = e.detail?.theme || this.theme;
             this.updateThemeCache();
         }, { passive: true });
-        document.addEventListener('visibilitychange', () => {
-            this.isPageVisible = !document.hidden;
-            if (this.isPageVisible && this.isRunning && !this.animFrameId) {
-                this.loop(performance.now());
-            }
+        document.addEventListener('visibilitychange', () => this.syncVisibility());
+        window.addEventListener('pagehide', () => {
+            this.isPageVisible = false;
+            this.pauseLoop();
         });
+        window.addEventListener('pageshow', () => this.syncVisibility());
         this.start();
     }
 
@@ -97,26 +115,27 @@ class MatrixRain {
         if (this.isRunning) return;
         this.isRunning = true;
         this.canvas.style.display = 'block';
-        this.lastTime = performance.now();
-        this.loop(this.lastTime);
+        this.isPageVisible = !document.hidden && document.visibilityState === 'visible';
+        if (this.isPageVisible && !this.animFrameId) {
+            this.lastTime = performance.now();
+            this.loop(this.lastTime);
+        }
     }
 
     stop() {
         if (!this.isRunning) return;
         this.isRunning = false;
-        if (this.animFrameId) {
-            cancelAnimationFrame(this.animFrameId);
-            this.animFrameId = null;
-        }
+        this.pauseLoop();
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.canvas.style.display = 'none';
     }
 
     loop(currentTime) {
-        if (!this.isRunning) return;
+        if (!this.isRunning || !this.isPageVisible) {
+            this.animFrameId = null;
+            return;
+        }
         this.animFrameId = requestAnimationFrame((t) => this.loop(t));
-
-        if (!this.isPageVisible) return;
 
         const elapsed = currentTime - this.lastTime;
         if (elapsed > this.fpsInterval) {
@@ -278,6 +297,7 @@ class ScrollAnimations {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
+                this.observer.unobserve(entry.target);
             }
         });
     }
@@ -323,39 +343,110 @@ new LazyLoader();
 // ========== 8. TYPING ANIMATION ==========
 function initTypingCycle() {
     const typingElement = document.querySelector('.typing-text');
-    if (!typingElement) return;
+    if (!typingElement || typingElement.closest('.error-typing')) return;
 
     const raw = typingElement.getAttribute('data-phrases') || '';
     const phrases = raw.split(',').map(p => p.trim()).filter(Boolean);
-    const fallback = typingElement.textContent.trim();
+    const fallback = typingElement.textContent.replace(/\s+/g, ' ').trim();
     const items = phrases.length ? phrases : (fallback ? [fallback] : []);
+    const typingSlot = typingElement.closest('.typing-slot');
+    const heroHeading = typingElement.closest('h1') || typingElement.parentElement;
+
+    if (typingSlot && items.length) {
+        // Populate hidden grid-stacked sizers for every phrase so the typing slot never loses height
+        const existingSizer = typingSlot.querySelector('.typing-sizer');
+        const firstPhrase = items[0];
+        if (existingSizer) {
+            existingSizer.textContent = firstPhrase;
+        }
+        const existingTexts = new Set(
+            Array.from(typingSlot.querySelectorAll('.typing-sizer')).map(el => el.textContent.trim())
+        );
+        const textWrap = typingSlot.querySelector('.typing-text-wrap');
+        items.forEach((phrase) => {
+            if (existingTexts.has(phrase)) return;
+            const sizer = document.createElement('span');
+            sizer.className = 'typing-sizer';
+            sizer.setAttribute('aria-hidden', 'true');
+            sizer.textContent = phrase;
+            if (textWrap) {
+                typingSlot.insertBefore(sizer, textWrap);
+            } else {
+                typingSlot.appendChild(sizer);
+            }
+        });
+    } else {
+        // Fallback height reservation when .typing-slot is not present
+        const reserveHeadlineSpace = () => {
+            if (!heroHeading || !items.length) return;
+            const currentContent = typingElement.textContent;
+            heroHeading.style.minHeight = '';
+            let maxHeight = heroHeading.getBoundingClientRect().height;
+
+            for (const phrase of items) {
+                typingElement.textContent = phrase;
+                const h = heroHeading.getBoundingClientRect().height;
+                if (h > maxHeight) maxHeight = h;
+            }
+
+            typingElement.textContent = currentContent;
+            if (maxHeight > 0) {
+                heroHeading.style.minHeight = `${Math.ceil(maxHeight)}px`;
+            }
+        };
+
+        typingElement.style.minWidth = '';
+        reserveHeadlineSpace();
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(reserveHeadlineSpace, 120);
+        }, { passive: true });
+        window.addEventListener('load', reserveHeadlineSpace, { once: true });
+        document.fonts?.ready?.then(reserveHeadlineSpace).catch(() => {});
+    }
 
     if (!items.length || prefersReducedMotion) {
-        if (fallback) typingElement.textContent = fallback;
+        if (items[0] || fallback) typingElement.textContent = items[0] || fallback;
+        typingElement.classList.add('typing-paused');
         return;
     }
 
-    const maxLen = items.reduce((max, text) => Math.max(max, text.length), 0);
-    if (window.matchMedia('(max-width: 767px)').matches) {
-        typingElement.style.minWidth = '';
-    } else {
-        typingElement.style.minWidth = maxLen ? `${maxLen}ch` : '';
-    }
+    const observeTarget = typingSlot || typingElement;
+    const isTargetVisibleInViewport = () => {
+        if (!observeTarget) return true;
+        const rect = observeTarget.getBoundingClientRect();
+        const navClearance = 72;
+        return rect.bottom > navClearance && rect.top < window.innerHeight;
+    };
 
     let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    let charIndex = items[0].length;
+    let isDeleting = true;
     let timerId = null;
-    let paused = false;
+    let isInViewport = isTargetVisibleInViewport();
+    let isPageVisible = !document.hidden && document.visibilityState === 'visible';
+    let paused = !(isInViewport && isPageVisible);
+
+    // Seed initial text immediately without jumping from empty to phrase[0]
+    typingElement.textContent = items[0];
+    if (paused) {
+        typingElement.classList.add('typing-paused');
+    }
 
     const type = () => {
-        if (paused) return;
+        if (paused || !isInViewport || !isPageVisible) {
+            timerId = null;
+            return;
+        }
         const current = items[phraseIndex % items.length];
         const nextText = isDeleting
             ? current.slice(0, Math.max(0, charIndex - 1))
             : current.slice(0, charIndex + 1);
 
-        typingElement.textContent = nextText;
+        // Keep zero-width space when empty so the inline line box & caret never collapse
+        typingElement.textContent = nextText || '\u200B';
         charIndex = nextText.length;
 
         let delay = isDeleting ? 35 : 55;
@@ -372,39 +463,59 @@ function initTypingCycle() {
         timerId = setTimeout(type, delay);
     };
 
-    const stopTyping = () => {
-        paused = true;
-        if (timerId) {
-            clearTimeout(timerId);
-            timerId = null;
+    const syncTypingState = () => {
+        const shouldRun = isInViewport && isPageVisible;
+        if (!shouldRun) {
+            paused = true;
+            typingElement.classList.add('typing-paused');
+            if (timerId) {
+                clearTimeout(timerId);
+                timerId = null;
+            }
+        } else if (paused || !timerId) {
+            paused = false;
+            typingElement.classList.remove('typing-paused');
+            if (!timerId) {
+                timerId = setTimeout(type, 350);
+            }
         }
     };
 
-    const startTyping = () => {
-        if (!paused) return;
-        paused = false;
-        type();
-    };
-
-    const hero = document.getElementById('hero');
-    if (hero && 'IntersectionObserver' in window) {
+    if (observeTarget && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    startTyping();
-                } else {
-                    stopTyping();
-                }
+                isInViewport = entry.isIntersecting;
+                syncTypingState();
             });
-        }, { threshold: 0.1 });
-        observer.observe(hero);
+        }, { rootMargin: '-72px 0px 0px 0px', threshold: 0.05 });
+        observer.observe(observeTarget);
     }
 
-    type();
+    const handleVisibility = () => {
+        isPageVisible = !document.hidden && document.visibilityState === 'visible';
+        syncTypingState();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pagehide', () => {
+        isPageVisible = false;
+        syncTypingState();
+    });
+    window.addEventListener('pageshow', handleVisibility);
+
+    if (isInViewport && isPageVisible) {
+        timerId = setTimeout(type, 1200);
+    } else {
+        syncTypingState();
+    }
 }
 
-// Initialize typing animation after page load
-window.addEventListener('load', initTypingCycle);
+// Initialize typing animation as soon as DOM is ready so hero height locks immediately
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTypingCycle);
+} else {
+    initTypingCycle();
+}
 
 // ========== 9. SMOOTH SCROLL FOR ANCHOR LINKS ==========
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -446,16 +557,53 @@ if ('serviceWorker' in navigator) {
     });
 }
 
-// ========== 12. PAGE VISIBILITY API ==========
-document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        console.log('Page hidden - pause animations');
-        // Pause expensive animations when page is hidden
-    } else {
-        console.log('Page visible - resume animations');
-        // Resume animations
-    }
+// ========== 12. PAGE VISIBILITY & VIEWPORT ANIMATION PAUSER ==========
+function syncPageVisibilityState() {
+    const isHidden = document.hidden || document.visibilityState !== 'visible';
+    document.documentElement.classList.toggle('page-hidden', isHidden);
+}
+
+syncPageVisibilityState();
+document.addEventListener('visibilitychange', syncPageVisibilityState);
+window.addEventListener('pagehide', () => {
+    document.documentElement.classList.add('page-hidden');
 });
+window.addEventListener('pageshow', syncPageVisibilityState);
+
+function initViewportAnimationPauser() {
+    if (!('IntersectionObserver' in window)) return;
+    const selector = [
+        '.status-dot',
+        '.status-dot-blue',
+        '.animate-pulse',
+        '.animate-pulse-slow',
+        '.animate-float',
+        '.animate-spin',
+        '.animate-bounce',
+        '.animate-ping',
+        '.fa-spin',
+        '.fa-pulse',
+        '.fa-beat',
+        '.live-demo',
+        '.download-btn-enhanced'
+    ].join(', ');
+    const animatedEls = document.querySelectorAll(selector);
+    if (!animatedEls.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            entry.target.classList.toggle('offscreen-paused', !entry.isIntersecting);
+        });
+    }, { threshold: 0.01 });
+
+    animatedEls.forEach((el) => observer.observe(el));
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initViewportAnimationPauser);
+} else {
+    initViewportAnimationPauser();
+}
 
 // ========== 13. PERFORMANCE MONITORING ==========
 if ('PerformanceObserver' in window) {
@@ -520,9 +668,18 @@ if (metrics.length) {
             const el = entry.target;
             const target = parseInt(el.getAttribute('data-count'), 10);
             if (Number.isNaN(target)) return;
+            if (prefersReducedMotion || document.hidden) {
+                el.textContent = target + '+';
+                metricsObserver.unobserve(el);
+                return;
+            }
             let current = 0;
             const step = Math.max(1, Math.floor(target / 60));
             const tick = () => {
+                if (document.hidden) {
+                    el.textContent = target + '+';
+                    return;
+                }
                 current += step;
                 if (current >= target) {
                     el.textContent = target + '+';
@@ -569,10 +726,34 @@ function initTestimonialsCarousel() {
     const cards = carousel.querySelectorAll('.testimonial-card');
     const prevBtn = carousel.querySelector('.carousel-btn.prev');
     const nextBtn = carousel.querySelector('.carousel-btn.next');
+    if (!track || cards.length <= 1) return;
+
     let index = 0;
+    let timer = null;
+    let isHovered = false;
+    let isInView = true;
 
     const update = () => {
         track.style.transform = `translateX(-${index * 100}%)`;
+    };
+
+    const stopTimer = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const syncTimer = () => {
+        const shouldRun = isInView && !isHovered && !document.hidden;
+        if (!shouldRun) {
+            stopTimer();
+        } else if (!timer) {
+            timer = setInterval(() => {
+                index = (index + 1) % cards.length;
+                update();
+            }, 4500);
+        }
     };
 
     prevBtn?.addEventListener('click', () => {
@@ -585,18 +766,28 @@ function initTestimonialsCarousel() {
         update();
     });
 
-    let timer = setInterval(() => {
-        index = (index + 1) % cards.length;
-        update();
-    }, 4500);
-
-    carousel.addEventListener('mouseenter', () => clearInterval(timer));
-    carousel.addEventListener('mouseleave', () => {
-        timer = setInterval(() => {
-            index = (index + 1) % cards.length;
-            update();
-        }, 4500);
+    carousel.addEventListener('mouseenter', () => {
+        isHovered = true;
+        syncTimer();
     });
+    carousel.addEventListener('mouseleave', () => {
+        isHovered = false;
+        syncTimer();
+    });
+
+    document.addEventListener('visibilitychange', syncTimer);
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                isInView = entry.isIntersecting;
+                syncTimer();
+            });
+        }, { threshold: 0.1 });
+        observer.observe(carousel);
+    }
+
+    syncTimer();
 }
 
 loadTestimonials();
@@ -922,28 +1113,65 @@ initProjectsToggle();
 function initSkillCarousel() {
     const track = document.querySelector('.skill-track');
     if (!track) return;
+    const carousel = track.closest('.skill-carousel') || track.parentElement;
     const items = track.querySelectorAll('.skill-item');
-    const pause = () => track.classList.add('paused');
-    const resume = () => track.classList.remove('paused');
-    track.addEventListener('mouseenter', pause);
-    track.addEventListener('mouseleave', resume);
-    track.addEventListener('click', pause);
-    track.addEventListener('pointerleave', resume);
+    const rect = carousel?.getBoundingClientRect();
+    let isInView = rect ? (rect.bottom > 0 && rect.top < window.innerHeight) : false;
+    let isHoveredOrFocused = false;
+    let clickResumeTimer = null;
+
+    const syncPlayback = () => {
+        const isPageVisible = !document.hidden && document.visibilityState === 'visible';
+        const shouldPause = !isInView || isHoveredOrFocused || !isPageVisible;
+        track.classList.toggle('paused', shouldPause);
+    };
+
+    const pauseFromInteraction = () => {
+        isHoveredOrFocused = true;
+        syncPlayback();
+    };
+    const resumeFromInteraction = () => {
+        isHoveredOrFocused = false;
+        syncPlayback();
+    };
+
+    carousel?.addEventListener('mouseenter', pauseFromInteraction);
+    carousel?.addEventListener('mouseleave', resumeFromInteraction);
+    carousel?.addEventListener('focusin', pauseFromInteraction);
+    carousel?.addEventListener('focusout', resumeFromInteraction);
+
+    track.addEventListener('click', () => {
+        isHoveredOrFocused = true;
+        syncPlayback();
+        clearTimeout(clickResumeTimer);
+        clickResumeTimer = setTimeout(() => {
+            isHoveredOrFocused = false;
+            syncPlayback();
+        }, 5000);
+    });
+
     items.forEach((item) => {
-        item.addEventListener('mouseenter', pause);
-        item.addEventListener('mouseleave', resume);
-        item.addEventListener('focusin', pause);
-        item.addEventListener('focusout', resume);
         item.addEventListener('click', () => {
             items.forEach((el) => el.classList.remove('is-active'));
             item.classList.add('is-active');
         });
     });
-    setInterval(() => {
-        if (track.classList.contains('paused')) {
-            resume();
-        }
-    }, 5000);
+
+    document.addEventListener('visibilitychange', syncPlayback);
+    window.addEventListener('pagehide', () => track.classList.add('paused'));
+    window.addEventListener('pageshow', syncPlayback);
+
+    if (carousel && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                isInView = entry.isIntersecting;
+                syncPlayback();
+            });
+        }, { threshold: 0.01 });
+        observer.observe(carousel);
+    }
+
+    syncPlayback();
 }
 
 initSkillCarousel();
@@ -1828,9 +2056,10 @@ function initSubpageInteractions() {
     // 6. Initialize Case Study Terminal Simulations
     initCaseStudySimulations();
 
-    // 7. Initialize Role Resume Console & Project Domain Filters
+    // 7. Initialize Role Resume Console, Project Domain Filters & About Matrix Portrait
     initRoleResumeConsole();
     initProjectDomainFilters();
+    initAboutPortraitMatrix();
 
     // 8. Global Escape handler for subpage modals
     document.addEventListener('keydown', (e) => {
@@ -1968,25 +2197,30 @@ function initRoleResumeConsole() {
             selectResumeRole(roleKey, false);
         });
     });
-
-    // Hero role pills also pick the role cleanly & scroll to resume console
-    document.querySelectorAll('[data-hero-role]').forEach((pill) => {
-        pill.addEventListener('click', () => {
-            const roleKey = pill.getAttribute('data-hero-role');
-            window.ugSocSound?.play('click');
-            selectResumeRole(roleKey, true);
-        });
-    });
 }
 
 // ========== 29. PROJECT DOMAIN FILTERS ==========
 function initProjectDomainFilters() {
     const pills = document.querySelectorAll('[data-project-filter]');
+    const section = document.getElementById('projects');
     const grid = document.getElementById('projectsGrid');
     const toggleBtn = document.getElementById('projectsToggle');
     if (!pills.length || !grid) return;
 
-    const cards = grid.querySelectorAll('.project-card');
+    const cards = Array.from(grid.querySelectorAll('.project-card'));
+
+    // Keep filter pill counts synchronized with actual project cards
+    pills.forEach((pill) => {
+        const domain = pill.getAttribute('data-project-filter') || 'all';
+        const baseLabel = pill.getAttribute('data-label') || pill.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        pill.setAttribute('data-label', baseLabel);
+        const count = domain === 'all'
+            ? cards.length
+            : cards.filter(c => (c.getAttribute('data-domains') || '').split(' ').includes(domain)).length;
+        pill.textContent = `${baseLabel} (${count})`;
+    });
+
+    const mobileMedia = window.matchMedia('(max-width: 767px)');
 
     pills.forEach((pill) => {
         pill.addEventListener('click', () => {
@@ -1995,12 +2229,14 @@ function initProjectDomainFilters() {
 
             pills.forEach((p) => p.classList.toggle('active', p === pill));
 
-            // When filtering to a specific discipline, reveal hidden collapsible cards so all matches appear
+            // Reveal collapsible cards while filtered by discipline so every match appears
             if (domain !== 'all') {
-                grid.classList.add('is-expanded');
+                section?.classList.remove('projects-collapsed');
                 if (toggleBtn) toggleBtn.style.display = 'none';
-            } else {
-                if (toggleBtn) toggleBtn.style.display = '';
+            } else if (mobileMedia.matches) {
+                const isExpanded = toggleBtn?.getAttribute('aria-expanded') === 'true';
+                section?.classList.toggle('projects-collapsed', !isExpanded);
+                if (toggleBtn) toggleBtn.style.display = 'inline-flex';
             }
 
             cards.forEach((card) => {
@@ -2010,6 +2246,221 @@ function initProjectDomainFilters() {
             });
         });
     });
+}
+
+// ========== 30. ABOUT ME MATRIX PORTRAIT CAROUSEL ==========
+function initAboutPortraitMatrix() {
+    const card = document.getElementById('aboutPortraitCard');
+    if (!card) return;
+
+    const currentImg = card.querySelector('.about-portrait-img--current');
+    const nextImg = card.querySelector('.about-portrait-img--next');
+    const canvas = card.querySelector('.about-matrix-canvas');
+    const quoteEl = document.getElementById('aboutPortraitQuote');
+    const indexEl = document.getElementById('aboutPortraitIndex');
+    const nextBtn = document.getElementById('aboutPortraitNext');
+    if (!currentImg || !nextImg || !canvas) return;
+
+    const portraits = [
+        { src: 'assets/Gallery/41.png', pos: '50% 18%', quote: 'Design-first builder. Systems thinker.' },
+        { src: 'assets/Gallery/4.png', pos: '50% 20%', quote: 'Shipping calm, resilient software.' },
+        { src: 'assets/Gallery/38.png', pos: '50% 14%', quote: 'Crafted UX meets systems thinking.' },
+        { src: 'assets/Gallery/8.png', pos: '50% 16%', quote: 'Zero-friction workflows by default.' },
+        { src: 'assets/Gallery/63.png', pos: '46% 20%', quote: 'Security-minded from day one.' },
+        { src: 'assets/Gallery/37.png', pos: '54% 22%', quote: 'Curious builder. Always iterating.' },
+        { src: 'assets/Gallery/3.png', pos: '50% 16%', quote: 'Turning complexity into clarity.' }
+    ];
+
+    const ctx = canvas.getContext('2d');
+    const chars = '01UGSOC5711#@$%&*+';
+    const fontSize = 13;
+    let activeIdx = 0;
+    let isTransitioning = false;
+    let cycleTimer = null;
+    let animRaf = null;
+    let isInView = false;
+    let isPageVisible = !document.hidden && document.visibilityState === 'visible';
+    const preloaded = new Map();
+
+    const preload = (src) => {
+        if (preloaded.has(src)) return preloaded.get(src);
+        const promise = new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(src);
+            img.onerror = () => resolve(src);
+            img.src = src;
+        });
+        preloaded.set(src, promise);
+        return promise;
+    };
+
+    const updateMeta = (idx) => {
+        if (quoteEl) quoteEl.textContent = portraits[idx].quote;
+        if (indexEl) indexEl.textContent = `${idx + 1} / ${portraits.length}`;
+    };
+
+    const applyImage = (el, item) => {
+        el.src = item.src;
+        el.style.objectPosition = item.pos;
+    };
+
+    const stopTimers = () => {
+        if (cycleTimer) {
+            clearTimeout(cycleTimer);
+            cycleTimer = null;
+        }
+        if (animRaf) {
+            cancelAnimationFrame(animRaf);
+            animRaf = null;
+        }
+    };
+
+    const finishTransitionImmediately = (targetIdx) => {
+        stopTimers();
+        isTransitioning = false;
+        card.classList.remove('is-matrix-active');
+        applyImage(currentImg, portraits[targetIdx]);
+        nextImg.style.opacity = '0';
+        nextImg.style.clipPath = 'inset(0 0 100% 0)';
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        activeIdx = targetIdx;
+        updateMeta(activeIdx);
+    };
+
+    const scheduleNext = (delay = 4200) => {
+        if (cycleTimer) clearTimeout(cycleTimer);
+        if (prefersReducedMotion || !isInView || !isPageVisible) return;
+        cycleTimer = setTimeout(() => {
+            transitionTo((activeIdx + 1) % portraits.length);
+        }, delay);
+    };
+
+    const transitionTo = async (targetIdx) => {
+        if (isTransitioning || targetIdx === activeIdx) return;
+        const item = portraits[targetIdx];
+        isTransitioning = true;
+
+        await preload(item.src);
+        if (!isTransitioning) return;
+
+        if (prefersReducedMotion || !ctx || !isPageVisible || !isInView) {
+            finishTransitionImmediately(targetIdx);
+            scheduleNext();
+            return;
+        }
+
+        const w = (canvas.width = Math.max(1, card.clientWidth));
+        const h = (canvas.height = Math.max(1, card.clientHeight));
+        const cols = Math.max(1, Math.floor(w / fontSize));
+        const colOffsets = Array.from({ length: cols }, () => Math.random() * 0.28);
+
+        applyImage(nextImg, item);
+        nextImg.style.opacity = '1';
+        nextImg.style.clipPath = 'inset(0 0 100% 0)';
+        card.classList.add('is-matrix-active');
+
+        const duration = 900;
+        const startTime = performance.now();
+
+        const step = (now) => {
+            if (!isPageVisible || !isInView) {
+                finishTransitionImmediately(targetIdx);
+                return;
+            }
+            const t = Math.min(1, (now - startTime) / duration);
+            const revealPct = Math.min(1, Math.max(0, (t - 0.14) / 0.72));
+            const bottomInset = (1 - revealPct) * 100;
+            nextImg.style.clipPath = `inset(0 0 ${bottomInset.toFixed(2)}% 0)`;
+
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.22)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+
+            for (let c = 0; c < cols; c++) {
+                const colProgress = Math.min(1.25, Math.max(0, (t * 1.25) - colOffsets[c]));
+                const headY = colProgress * (h + fontSize * 3);
+                const x = c * fontSize;
+
+                for (let k = 0; k < 5; k++) {
+                    const y = headY - k * fontSize;
+                    if (y < 0 || y > h + fontSize) continue;
+                    const ch = chars[Math.floor(Math.random() * chars.length)];
+                    if (k === 0) {
+                        ctx.fillStyle = '#F8FAFC';
+                    } else if (k === 1) {
+                        ctx.fillStyle = '#34D399';
+                    } else {
+                        ctx.fillStyle = c % 3 === 0 ? 'rgba(139, 92, 246, 0.85)' : 'rgba(16, 185, 129, 0.75)';
+                    }
+                    ctx.fillText(ch, x, y);
+                }
+            }
+
+            if (t < 1) {
+                animRaf = requestAnimationFrame(step);
+            } else {
+                finishTransitionImmediately(targetIdx);
+                preload(portraits[(activeIdx + 1) % portraits.length].src);
+                scheduleNext();
+            }
+        };
+
+        animRaf = requestAnimationFrame(step);
+    };
+
+    const syncState = () => {
+        if (prefersReducedMotion || !isInView || !isPageVisible) {
+            stopTimers();
+            if (isTransitioning) {
+                finishTransitionImmediately((activeIdx + 1) % portraits.length);
+            }
+        } else {
+            preload(portraits[(activeIdx + 1) % portraits.length].src);
+            scheduleNext(2600);
+        }
+    };
+
+    applyImage(currentImg, portraits[0]);
+    updateMeta(0);
+
+    nextBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.ugSocSound?.play('click');
+        if (isTransitioning) return;
+        stopTimers();
+        const nextIdx = (activeIdx + 1) % portraits.length;
+        if (prefersReducedMotion) {
+            finishTransitionImmediately(nextIdx);
+        } else {
+            isInView = true;
+            isPageVisible = !document.hidden && document.visibilityState === 'visible';
+            transitionTo(nextIdx);
+        }
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                isInView = entry.isIntersecting;
+                syncState();
+            });
+        }, { threshold: 0.15 });
+        observer.observe(card);
+    } else {
+        isInView = true;
+        syncState();
+    }
+
+    const onVis = () => {
+        isPageVisible = !document.hidden && document.visibilityState === 'visible';
+        syncState();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', () => {
+        isPageVisible = false;
+        syncState();
+    });
+    window.addEventListener('pageshow', onVis);
 }
 
 if (document.readyState === 'loading') {
